@@ -5,1101 +5,1162 @@ permalink: /leetarch/
 ---
 
 <style>
-  .la-root {
-    --la-bg: #ffffff;
-    --la-surface: #f8fafc;
-    --la-surface-2: #f1f5f9;
-    --la-border: #e2e8f0;
-    --la-text: #0f172a;
-    --la-muted: #64748b;
-    --la-accent: #4f46e5;
-    --la-accent-soft: #eef2ff;
-    --la-accent-text: #4338ca;
-    --la-ok-bg: #dcfce7;
-    --la-ok-text: #166534;
-    --la-warn-bg: #fef3c7;
-    --la-warn-text: #92400e;
-    --la-err-bg: #fee2e2;
-    --la-err-text: #991b1b;
-    --la-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-    color: var(--la-text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
-    line-height: 1.5;
-    margin-top: 0.75rem;
+  .la {
+    --bg: #ffffff;
+    --paper: #fafaf9;
+    --surface: #f4f4f5;
+    --rule: #d4d4d8;
+    --rule-strong: #a1a1aa;
+    --ink: #111111;
+    --ink-2: #3f3f46;
+    --muted: #71717a;
+    --c1: #0f766e; /* teal - primary data */
+    --c2: #1d4ed8; /* cobalt - secondary */
+    --c3: #c2410c; /* rust - tertiary */
+    --c4: #44403c; /* warm stone */
+    --ok: #15803d;
+    --bad: #b91c1c;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.45;
+    margin: 0.5rem 0 2rem;
+    position: relative;
   }
-  .la-root[data-theme="dark"] {
-    --la-bg: #0b1120;
-    --la-surface: #111827;
-    --la-surface-2: #1e293b;
-    --la-border: #334155;
-    --la-text: #f1f5f9;
-    --la-muted: #94a3b8;
-    --la-accent: #818cf8;
-    --la-accent-soft: rgba(99, 102, 241, 0.18);
-    --la-accent-text: #a5b4fc;
-    --la-ok-bg: rgba(34, 197, 94, 0.18);
-    --la-ok-text: #4ade80;
-    --la-warn-bg: rgba(245, 158, 11, 0.18);
-    --la-warn-text: #fbbf24;
-    --la-err-bg: rgba(239, 68, 68, 0.18);
-    --la-err-text: #f87171;
-    --la-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    background: var(--la-bg);
-    padding: 1.25rem;
-    border-radius: 14px;
-    border: 1px solid var(--la-border);
+  .la * { box-sizing: border-box; }
+  .la-mono {
+    font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
   }
-  .la-root * { box-sizing: border-box; }
+  .la-serif {
+    font-family: Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", serif;
+  }
 
-  /* Hero */
-  .la-hero {
-    background: linear-gradient(135deg, var(--la-accent-soft) 0%, var(--la-surface) 60%, var(--la-bg) 100%);
-    border: 1px solid var(--la-border);
-    border-radius: 14px;
-    padding: 1.4rem 1.5rem;
-    box-shadow: var(--la-shadow);
-    margin-bottom: 1.15rem;
-  }
-  .la-hero-top {
+  /* Masthead */
+  .la-masthead {
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 1.1rem 0 1rem;
+    margin-bottom: 1.25rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: flex-end;
     gap: 1rem;
   }
-  .la-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 0.6rem;
-  }
-  .la-pill-tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.16rem 0.55rem;
-    border-radius: 999px;
+  .la-eyebrow {
     font-size: 0.72rem;
-    font-weight: 600;
-    background: var(--la-accent-soft);
-    color: var(--la-accent-text);
-    border: 1px solid rgba(79, 70, 229, 0.18);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c1);
+    margin-bottom: 0.3rem;
   }
-  .la-pill-tag.neutral {
-    background: var(--la-surface-2);
-    color: var(--la-muted);
-    border-color: var(--la-border);
-  }
-  .la-hero-title {
+  .la-title {
     margin: 0;
-    font-size: 1.45rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--la-text);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--ink);
   }
-  .la-hero-sub {
+  .la-subtitle {
     margin: 0.35rem 0 0;
-    font-size: 0.9rem;
-    color: var(--la-muted);
-    max-width: 680px;
+    font-size: 0.88rem;
+    color: var(--ink-2);
+    max-width: 660px;
   }
-  .la-toggles {
-    display: flex;
-    gap: 0.45rem;
-    align-items: center;
-  }
-  .la-toggle-btn {
-    padding: 0.3rem 0.65rem;
-    border-radius: 8px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    border: 1px solid var(--la-border);
-    background: var(--la-bg);
-    color: var(--la-text);
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .la-toggle-btn:hover { border-color: var(--la-accent); }
-  .la-toggle-btn.active {
-    background: var(--la-accent);
-    color: #ffffff;
-    border-color: var(--la-accent);
-  }
-  .la-hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-    margin-top: 1rem;
-  }
-  .la-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.45rem 0.9rem;
-    border-radius: 8px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    text-decoration: none !important;
-    border: 1px solid var(--la-accent);
-    background: var(--la-accent);
-    color: #ffffff !important;
-    transition: opacity 0.15s ease;
-  }
-  .la-btn:hover { opacity: 0.9; }
-  .la-btn.secondary {
-    background: var(--la-bg);
-    color: var(--la-text) !important;
-    border-color: var(--la-border);
-  }
-
-  /* KPI Grid */
-  .la-kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 1.15rem;
-  }
-  .la-kpi {
-    background: var(--la-bg);
-    border: 1px solid var(--la-border);
-    border-radius: 12px;
-    padding: 0.85rem 1rem;
-    box-shadow: var(--la-shadow);
-  }
-  .la-kpi-label {
-    font-size: 0.74rem;
-    font-weight: 600;
-    color: var(--la-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-  .la-kpi-val {
-    font-size: 1.35rem;
-    font-weight: 800;
-    margin-top: 0.2rem;
-    font-variant-numeric: tabular-nums;
-  }
-  .la-kpi-hint {
-    font-size: 0.74rem;
-    color: var(--la-muted);
-    margin-top: 0.15rem;
-  }
-
-  /* Panels */
-  .la-panel {
-    background: var(--la-bg);
-    border: 1px solid var(--la-border);
-    border-radius: 12px;
-    box-shadow: var(--la-shadow);
-    margin-bottom: 1.15rem;
-    overflow: hidden;
-  }
-  .la-panel-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 0.75rem 1rem;
-    background: var(--la-surface);
-    border-bottom: 1px solid var(--la-border);
-  }
-  .la-panel-title {
-    margin: 0;
-    font-size: 0.92rem;
-    font-weight: 700;
-  }
-  .la-panel-body { padding: 0.9rem 1rem; }
-
-  /* Controls */
-  .la-controls {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.65rem;
-    margin-bottom: 0.75rem;
-  }
-  .la-filter-group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem;
-  }
-  .la-chip {
-    padding: 0.28rem 0.68rem;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    border: 1px solid var(--la-border);
-    background: var(--la-bg);
-    color: var(--la-muted);
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .la-chip.active {
-    background: var(--la-accent-soft);
-    color: var(--la-accent-text);
-    border-color: var(--la-accent);
-  }
-  .la-input, .la-select {
-    padding: 0.34rem 0.65rem;
-    border-radius: 8px;
-    font-size: 0.82rem;
-    border: 1px solid var(--la-border);
-    background: var(--la-bg);
-    color: var(--la-text);
-  }
-  .la-input:focus, .la-select:focus {
-    outline: none;
-    border-color: var(--la-accent);
-  }
-  .la-status-dot {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #22c55e;
-    margin-right: 0.35rem;
-  }
-  .la-status-dot.local { background: #f59e0b; }
-
-  /* Table */
-  .la-table-wrap { overflow-x: auto; }
-  table.la-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.83rem;
-    margin: 0;
-  }
-  table.la-table th, table.la-table td {
-    padding: 0.62rem 0.6rem;
-    border-bottom: 1px solid var(--la-border);
-    text-align: right;
-    white-space: nowrap;
-    vertical-align: middle;
-  }
-  table.la-table th.left, table.la-table td.left { text-align: left; }
-  table.la-table th.center, table.la-table td.center { text-align: center; }
-  table.la-table th {
-    background: var(--la-surface);
-    font-weight: 700;
-    font-size: 0.76rem;
-    color: var(--la-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    cursor: pointer;
-    user-select: none;
-  }
-  table.la-table th:hover { color: var(--la-text); }
-  table.la-table th.sorted { color: var(--la-accent-text); }
-  table.la-table tbody tr:last-child td { border-bottom: none; }
-  table.la-table tbody tr:hover { background: var(--la-surface); }
-  .la-model-name {
-    font-weight: 700;
-    color: var(--la-text);
-    text-decoration: none;
-  }
-  .la-model-name:hover { color: var(--la-accent-text); text-decoration: underline; }
-  .la-model-meta {
-    display: block;
-    font-size: 0.73rem;
-    color: var(--la-muted);
-    font-weight: 400;
-    margin-top: 0.08rem;
-  }
-  .la-mono {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-variant-numeric: tabular-nums;
-  }
-  .la-bar-cell {
+  .la-mast-right {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 0.18rem;
-    min-width: 92px;
+    gap: 0.55rem;
   }
-  .la-bar-track {
-    width: 84px;
-    height: 6px;
-    border-radius: 999px;
-    background: var(--la-surface-2);
-    overflow: hidden;
+  .la-lang-switch {
+    display: inline-flex;
+    border: 1px solid var(--rule-strong);
+    background: var(--bg);
   }
-  .la-bar-fill {
-    height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--la-accent), #06b6d4);
+  .la-lang-switch button {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    padding: 0.28rem 0.7rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.02em;
   }
-  .la-bar-fill.params {
-    background: linear-gradient(90deg, #10b981, #f59e0b);
+  .la-lang-switch button.active {
+    background: var(--ink);
+    color: var(--bg);
   }
-  .la-badge {
-    display: inline-block;
-    padding: 0.14rem 0.5rem;
-    border-radius: 999px;
-    font-size: 0.71rem;
-    font-weight: 700;
+  .la-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
   }
-  .la-badge.ac { background: var(--la-ok-bg); color: var(--la-ok-text); }
-  .la-badge.fail { background: var(--la-err-bg); color: var(--la-err-text); }
-  .la-badge.baseline {
-    background: var(--la-accent-soft);
-    color: var(--la-accent-text);
-    margin-left: 0.3rem;
+  .la-links a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule-strong);
+    padding-bottom: 1px;
   }
-  .la-badge.community {
-    background: var(--la-warn-bg);
-    color: var(--la-warn-text);
-    margin-left: 0.3rem;
+  .la-links a:hover {
+    color: var(--c1);
+    border-bottom-color: var(--c1);
   }
 
-  /* Compare Tray */
-  .la-compare-grid {
+  /* Summary Metric Strip (flat, hairline separated) */
+  .la-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 0.75rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1.5rem;
   }
-  .la-compare-card {
-    border: 1px solid var(--la-border);
-    border-radius: 10px;
-    padding: 0.75rem;
-    background: var(--la-surface);
+  .la-strip-cell {
+    padding: 0.7rem 0.9rem;
+    border-right: 1px solid var(--rule);
   }
-  .la-compare-row {
+  .la-strip-cell:last-child { border-right: none; }
+  .la-strip-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .la-strip-val {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 0.1rem;
+  }
+  .la-strip-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* Section header */
+  .la-sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 0.35rem;
+    margin: 1.6rem 0 0.85rem;
+  }
+  .la-sec-head h2 {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-transform: none;
+  }
+  .la-sec-head .la-sec-meta {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  /* Chart Grids (AA Index style) */
+  .la-grid-main {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .la-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+  .la-chart-box {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    padding: 0.85rem 0.95rem 0.7rem;
+  }
+  .la-chart-head {
     display: flex;
     justify-content: space-between;
-    font-size: 0.76rem;
-    margin-top: 0.25rem;
-    font-variant-numeric: tabular-nums;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
   }
-
-  /* Cards Grid (Baselines & Problems) */
-  .la-cards-3 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 0.75rem;
-  }
-  .la-card {
-    background: var(--la-surface);
-    border: 1px solid var(--la-border);
-    border-radius: 10px;
-    padding: 0.85rem 0.95rem;
-  }
-  .la-card h4 {
-    margin: 0 0 0.25rem;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
-  .la-card p {
-    margin: 0.2rem 0 0;
+  .la-chart-title {
     font-size: 0.8rem;
-    color: var(--la-muted);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.01em;
   }
-  .la-card .la-card-ref {
-    font-size: 0.74rem;
+  .la-chart-sub {
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+  .la-mini-tabs {
+    display: inline-flex;
+    border: 1px solid var(--rule);
+    background: var(--bg);
+  }
+  .la-mini-tabs button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.68rem;
     font-weight: 600;
-    color: var(--la-accent-text);
-    margin-bottom: 0.25rem;
+    padding: 0.18rem 0.48rem;
+    cursor: pointer;
   }
-
-  /* SVG Chart */
-  .la-chart-svg {
+  .la-mini-tabs button.active {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .la-svg {
     width: 100%;
     height: auto;
     display: block;
   }
+  .la-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 0.45rem;
+    font-size: 0.7rem;
+    color: var(--ink-2);
+  }
+  .la-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .la-swatch {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+  }
 
-  /* Tabs */
-  .la-code-block {
-    background: #0f172a;
-    color: #e2e8f0;
-    padding: 0.85rem 1rem;
-    border-radius: 8px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Controls & High-Density Table */
+  .la-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.55rem;
+  }
+  .la-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .la-fbtn {
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    color: var(--ink-2);
+    padding: 0.25rem 0.6rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .la-fbtn.active {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .la-input, .la-select {
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 0.26rem 0.5rem;
     font-size: 0.78rem;
+  }
+  .la-input:focus, .la-select:focus {
+    outline: none;
+    border-color: var(--ink);
+  }
+  .la-table-wrap {
     overflow-x: auto;
-    margin: 0.5rem 0 0;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+  }
+  table.la-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    margin: 0;
+  }
+  table.la-tbl th, table.la-tbl td {
+    padding: 0.52rem 0.55rem;
+    border-bottom: 1px solid var(--rule);
+    text-align: right;
+    white-space: nowrap;
+  }
+  table.la-tbl th.l, table.la-tbl td.l { text-align: left; }
+  table.la-tbl th.c, table.la-tbl td.c { text-align: center; }
+  table.la-tbl th {
+    background: var(--paper);
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    cursor: pointer;
+    user-select: none;
+  }
+  table.la-tbl th:hover, table.la-tbl th.sorted { color: var(--ink); }
+  table.la-tbl th.sorted { text-decoration: underline; text-underline-offset: 3px; }
+  table.la-tbl tbody tr:last-child td { border-bottom: none; }
+  table.la-tbl tbody tr:hover { background: var(--surface); }
+  table.la-tbl a {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  table.la-tbl a:hover { color: var(--c1); text-decoration: underline; }
+  .la-subline {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .la-tag-txt {
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--c1);
+    border: 1px solid var(--c1);
+    padding: 0 0.28rem;
+    margin-left: 0.35rem;
+  }
+  .la-status-ac { color: var(--ok); font-weight: 700; font-size: 0.72rem; }
+  .la-status-bad { color: var(--bad); font-weight: 700; font-size: 0.72rem; }
+
+  /* Reference table */
+  .la-two-col {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1.25rem;
+  }
+  .la-pre {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--ink);
+    padding: 0.75rem 0.9rem;
+    font-size: 0.74rem;
+    overflow-x: auto;
+    margin: 0.4rem 0 0;
     white-space: pre;
+    color: var(--ink);
   }
-  .la-foot-note {
-    font-size: 0.78rem;
-    color: var(--la-muted);
-    margin: 0.45rem 0 0;
+  .la-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin: 0.4rem 0 0;
   }
-  @media (max-width: 640px) {
-    .la-hero { padding: 1rem; }
-    .la-hero-title { font-size: 1.25rem; }
+
+  /* Tooltip */
+  .la-tip {
+    position: fixed;
+    pointer-events: none;
+    background: #111111;
+    color: #ffffff;
+    font-size: 0.72rem;
+    padding: 0.35rem 0.55rem;
+    line-height: 1.35;
+    z-index: 9999;
+    display: none;
+    max-width: 240px;
+  }
+
+  /* Compare bar */
+  .la-cmp-wrap {
+    margin-top: 0.8rem;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    padding: 0.75rem 0.9rem;
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .la-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .la-strip-cell:nth-child(2) { border-right: none; }
+    .la-strip-cell:nth-child(1), .la-strip-cell:nth-child(2) { border-bottom: 1px solid var(--rule); }
+    .la-grid-main, .la-grid-3, .la-two-col { grid-template-columns: 1fr; }
+    .la-mast-right { align-items: flex-start; }
   }
 </style>
 
-<div class="la-root" id="la-root" data-theme="light">
-  <!-- Hero -->
-  <div class="la-hero">
-    <div class="la-hero-top">
-      <div>
-        <div class="la-badges">
-          <span class="la-pill-tag">&le; 1M Params</span>
-          <span class="la-pill-tag">Full-S<sub>256</sub> Blind Cipher</span>
-          <span class="la-pill-tag neutral">CPU Cache-Friendly</span>
-          <span class="la-pill-tag neutral" id="la-ver-badge">v1.0.0</span>
-        </div>
-        <h2 class="la-hero-title" data-i18n="hero_title">LeetArch 架构在线判题排行榜</h2>
-        <p class="la-hero-sub" data-i18n="hero_sub">面向无显卡 CPU 缓存亲和环境与 AI Agent 自动刷榜的 &le; 1,000,000 参数神经网络架构基准，全量采用确定性程序化 Verifier 与全 256 字节双射盲测。</p>
-      </div>
-      <div class="la-toggles">
-        <button class="la-toggle-btn active" id="la-lang-zh">中文</button>
-        <button class="la-toggle-btn" id="la-lang-en">EN</button>
-        <button class="la-toggle-btn" id="la-theme-btn" title="Toggle theme">&#9790;</button>
-      </div>
+<div class="la" id="la-root">
+  <!-- Editorial Masthead -->
+  <header class="la-masthead">
+    <div>
+      <div class="la-eyebrow">LeetArch Benchmark &middot; <span id="la-ver">v1.0.0</span></div>
+      <h1 class="la-title la-serif" data-i18n="title">Neural Architecture Online Judge</h1>
+      <p class="la-subtitle" data-i18n="subtitle">&le; 1,000,000 参数硬红线、CPU 缓存亲和、全 256 字节双射盲测。对标 Artificial Analysis Intelligence Index 风格的多维能力与效率可视化榜单。</p>
     </div>
-    <div class="la-hero-actions">
-      <a class="la-btn" href="https://github.com/JachinShen/LeetArch" target="_blank" rel="noopener" data-i18n="cta_submit">提交架构 PR &rarr;</a>
-      <a class="la-btn secondary" href="https://github.com/JachinShen/LeetArch/blob/main/leetarch_whitepaper.md" target="_blank" rel="noopener" data-i18n="cta_paper">技术白皮书</a>
-      <a class="la-btn secondary" href="https://github.com/JachinShen/LeetArch/blob/main/AGENT.md" target="_blank" rel="noopener" data-i18n="cta_agent">AI Agent 协议</a>
+    <div class="la-mast-right">
+      <div class="la-lang-switch">
+        <button id="btn-zh" class="active">中文</button>
+        <button id="btn-en">EN</button>
+      </div>
+      <nav class="la-links">
+        <a href="https://github.com/JachinShen/LeetArch" target="_blank" rel="noopener" data-i18n="link_repo">GitHub 仓库</a>
+        <a href="https://github.com/JachinShen/LeetArch/blob/main/leetarch_whitepaper.md" target="_blank" rel="noopener" data-i18n="link_wp">技术白皮书</a>
+        <a href="https://github.com/JachinShen/LeetArch/blob/main/AGENT.md" target="_blank" rel="noopener" data-i18n="link_agent">AGENT.md</a>
+      </nav>
     </div>
+  </header>
+
+  <!-- Flat Summary Strip -->
+  <section class="la-strip">
+    <div class="la-strip-cell">
+      <div class="la-strip-label" data-i18n="m_models">已评测架构</div>
+      <div class="la-strip-val la-mono" id="m-count">-</div>
+      <div class="la-strip-sub" id="m-sync">Syncing...</div>
+    </div>
+    <div class="la-strip-cell">
+      <div class="la-strip-label" data-i18n="m_top">最高综合得分</div>
+      <div class="la-strip-val la-mono" id="m-top">-</div>
+      <div class="la-strip-sub" data-i18n="m_top_sub">P01–P06 等权满分 100.00</div>
+    </div>
+    <div class="la-strip-cell">
+      <div class="la-strip-label" data-i18n="m_params">最小参数量</div>
+      <div class="la-strip-val la-mono" id="m-params">-</div>
+      <div class="la-strip-sub" data-i18n="m_params_sub">上限 1,000,000 / 4 MiB</div>
+    </div>
+    <div class="la-strip-cell">
+      <div class="la-strip-label" data-i18n="m_cpu">最快推理+训练</div>
+      <div class="la-strip-val la-mono" id="m-cpu">-</div>
+      <div class="la-strip-sub" data-i18n="m_cpu_sub">单核 BLAS 固定线程</div>
+    </div>
+  </section>
+
+  <!-- Primary AA-Index Style Charts -->
+  <div class="la-sec-head">
+    <h2 data-i18n="sec_overview">核心指标总览（AA Index 视图）</h2>
+    <span class="la-sec-meta" id="la-updated-meta"></span>
   </div>
 
-  <!-- KPI Cards -->
-  <div class="la-kpi-grid">
-    <div class="la-kpi">
-      <div class="la-kpi-label" data-i18n="kpi_models">上榜模型数</div>
-      <div class="la-kpi-val" id="la-kpi-count">-</div>
-      <div class="la-kpi-hint" data-i18n="kpi_models_hint">通过隔离沙箱与盲测校验</div>
-    </div>
-    <div class="la-kpi">
-      <div class="la-kpi-label" data-i18n="kpi_top">当前最高总分</div>
-      <div class="la-kpi-val" id="la-kpi-top">-</div>
-      <div class="la-kpi-hint" data-i18n="kpi_top_hint">P01–P06 等权百分制均分</div>
-    </div>
-    <div class="la-kpi">
-      <div class="la-kpi-label" data-i18n="kpi_smallest">最轻量参数</div>
-      <div class="la-kpi-val" id="la-kpi-minparams">-</div>
-      <div class="la-kpi-hint" data-i18n="kpi_smallest_hint">硬红线 1,000,000 (4 MiB)</div>
-    </div>
-    <div class="la-kpi">
-      <div class="la-kpi-label" data-i18n="kpi_fastest">最快 CPU 耗时</div>
-      <div class="la-kpi-val" id="la-kpi-mincpu">-</div>
-      <div class="la-kpi-hint" data-i18n="kpi_fastest_hint">单核线程固定运行</div>
-    </div>
-  </div>
-
-  <!-- Main Leaderboard Panel -->
-  <div class="la-panel">
-    <div class="la-panel-head">
-      <h3 class="la-panel-title" data-i18n="tbl_title">总榜排名（点击表头排序，勾选可横向对比）</h3>
-      <div style="font-size:0.78rem; color:var(--la-muted);">
-        <span class="la-status-dot" id="la-sync-dot"></span>
-        <span id="la-sync-text">Syncing...</span>
-      </div>
-    </div>
-    <div class="la-panel-body">
-      <div class="la-controls">
-        <div class="la-filter-group">
-          <button class="la-chip active" data-cat="all" data-i18n="cat_all">全部</button>
-          <button class="la-chip" data-cat="baseline" data-i18n="cat_baseline">内置基线</button>
-          <button class="la-chip" data-cat="community" data-i18n="cat_community">社区提交</button>
+  <div class="la-grid-main">
+    <!-- Left: Overall Ranked Horizontal Bar Chart -->
+    <div class="la-chart-box">
+      <div class="la-chart-head">
+        <div>
+          <div class="la-chart-title" data-i18n="c1_title">LeetArch 综合指数排名</div>
+          <div class="la-chart-sub" data-i18n="c1_sub">P01–P06 等权均分 (Full-S₂₅₆ 盲测)</div>
         </div>
-        <div class="la-filter-group">
-          <input class="la-input" type="search" id="la-search" placeholder="搜索模型 / 作者 / 架构..." />
-          <select class="la-select" id="la-sort">
-            <option value="total_score" data-i18n="sort_score">排序：总分 (高→低)</option>
-            <option value="max_params_used" data-i18n="sort_params">排序：参数量 (少→多)</option>
-            <option value="total_cpu_sec" data-i18n="sort_cpu">排序：CPU 耗时 (快→慢)</option>
-            <option value="P01">排序：P01</option>
-            <option value="P02">排序：P02</option>
-            <option value="P03">排序：P03</option>
-            <option value="P04">排序：P04</option>
-            <option value="P05">排序：P05</option>
-            <option value="P06">排序：P06</option>
-          </select>
+        <div class="la-mini-tabs">
+          <button id="c1-mode-abs" class="active" data-i18n="c1_abs">分数</button>
+          <button id="c1-mode-eff" data-i18n="c1_eff">分/100K参数</button>
         </div>
       </div>
+      <svg id="svg-index" class="la-svg" viewBox="0 0 460 220"></svg>
+    </div>
 
-      <div class="la-table-wrap">
-        <table class="la-table">
-          <thead>
-            <tr>
-              <th class="center" style="width:36px;">&#10003;</th>
-              <th class="center" style="width:42px;">#</th>
-              <th class="left" data-sort="name" data-i18n="th_model">模型 / 架构</th>
-              <th class="left" data-i18n="th_author">作者</th>
-              <th data-sort="total_score" class="sorted" data-i18n="th_total">总分 / 100</th>
-              <th data-sort="P01">P01</th>
-              <th data-sort="P02">P02</th>
-              <th data-sort="P03">P03</th>
-              <th data-sort="P04">P04</th>
-              <th data-sort="P05">P05</th>
-              <th data-sort="P06">P06</th>
-              <th data-sort="max_params_used" data-i18n="th_params">参数量</th>
-              <th data-sort="total_cpu_sec" data-i18n="th_cpu">CPU (s)</th>
-              <th class="center" data-i18n="th_status">状态</th>
-            </tr>
-          </thead>
-          <tbody id="la-tbody">
-            <tr><td colspan="14" class="center">Loading...</td></tr>
-          </tbody>
-        </table>
+    <!-- Right: Efficiency Quadrant Scatter -->
+    <div class="la-chart-box">
+      <div class="la-chart-head">
+        <div>
+          <div class="la-chart-title" data-i18n="c2_title">帕累托效率象限</div>
+          <div class="la-chart-sub" data-i18n="c2_sub">越靠左上角效率越高</div>
+        </div>
+        <div class="la-mini-tabs">
+          <button id="c2-x-params" class="active" data-i18n="c2_xp">参数量</button>
+          <button id="c2-x-cpu" data-i18n="c2_xc">CPU 耗时</button>
+        </div>
       </div>
-      <p class="la-foot-note" id="la-updated"></p>
+      <svg id="svg-scatter" class="la-svg" viewBox="0 0 380 220"></svg>
+      <div class="la-legend" id="scatter-legend"></div>
     </div>
   </div>
 
-  <!-- Compare Tray (shown when models are checked) -->
-  <div class="la-panel" id="la-compare-panel" style="display:none;">
-    <div class="la-panel-head">
-      <h3 class="la-panel-title" data-i18n="cmp_title">模型横向对比</h3>
-      <button class="la-toggle-btn" id="la-cmp-clear" data-i18n="cmp_clear">清空选择</button>
-    </div>
-    <div class="la-panel-body">
-      <div class="la-compare-grid" id="la-compare-grid"></div>
-    </div>
-  </div>
-
-  <!-- Efficiency Scatter Chart -->
-  <div class="la-panel">
-    <div class="la-panel-head">
-      <h3 class="la-panel-title" data-i18n="chart_title">效率散点图：得分 vs. 资源占用</h3>
-      <div class="la-toggles">
-        <button class="la-toggle-btn active" id="la-chart-params" data-i18n="chart_x_params">X 轴：参数量</button>
-        <button class="la-toggle-btn" id="la-chart-cpu" data-i18n="chart_x_cpu">X 轴：CPU 耗时</button>
+  <!-- Secondary 3-Chart Breakdown Row -->
+  <div class="la-grid-3">
+    <div class="la-chart-box">
+      <div class="la-chart-head">
+        <div class="la-chart-title" data-i18n="c3_title">分题能力剖面 (P01–P06)</div>
       </div>
+      <svg id="svg-slices" class="la-svg" viewBox="0 0 320 185"></svg>
+      <div class="la-legend" id="slices-legend"></div>
     </div>
-    <div class="la-panel-body">
-      <svg id="la-chart" class="la-chart-svg" viewBox="0 0 760 260" role="img" aria-label="Efficiency scatter chart"></svg>
-      <p class="la-foot-note" data-i18n="chart_hint">越靠左上角代表资源效率越高（更少参数或更短耗时拿到更高分）。</p>
-    </div>
-  </div>
 
-  <!-- Built-in Neutral Baselines -->
-  <div class="la-panel">
-    <div class="la-panel-head">
-      <h3 class="la-panel-title" data-i18n="base_title">内置中立基线与经典模型对照（V_ALIGN = 264，纯 NumPy）</h3>
-    </div>
-    <div class="la-panel-body">
-      <div class="la-cards-3" id="la-baselines-grid"></div>
-    </div>
-  </div>
-
-  <!-- Problem Suite -->
-  <div class="la-panel">
-    <div class="la-panel-head">
-      <h3 class="la-panel-title" data-i18n="prob_title">P01–P06 题库一览（v1.0 等权 100 分制）</h3>
-    </div>
-    <div class="la-panel-body">
-      <div class="la-cards-3" id="la-problems-grid"></div>
-    </div>
-  </div>
-
-  <!-- Quick Submit Guide -->
-  <div class="la-panel">
-    <div class="la-panel-head">
-      <h3 class="la-panel-title" data-i18n="sub_title">如何提交你的架构</h3>
-      <div class="la-toggles">
-        <button class="la-toggle-btn active" id="la-tab-human" data-i18n="tab_human">开发者</button>
-        <button class="la-toggle-btn" id="la-tab-agent" data-i18n="tab_agent">AI Agent</button>
+    <div class="la-chart-box">
+      <div class="la-chart-head">
+        <div class="la-chart-title" data-i18n="c4_title">参数预算占用 vs. 1M 上限</div>
       </div>
+      <svg id="svg-params" class="la-svg" viewBox="0 0 320 185"></svg>
     </div>
-    <div class="la-panel-body">
-      <div id="la-sub-desc" style="font-size:0.84rem; color:var(--la-muted);"></div>
-      <pre class="la-code-block" id="la-sub-code"></pre>
+
+    <div class="la-chart-box">
+      <div class="la-chart-head">
+        <div class="la-chart-title" data-i18n="c5_title">单核 CPU 耗时对比 (s)</div>
+      </div>
+      <svg id="svg-cpu" class="la-svg" viewBox="0 0 320 185"></svg>
+    </div>
+  </div>
+
+  <!-- High-Density Table -->
+  <div class="la-sec-head">
+    <h2 data-i18n="sec_table">完整评测明细表</h2>
+    <span class="la-sec-meta" data-i18n="sec_table_meta">点击列名排序 &middot; 勾选模型展开对比</span>
+  </div>
+
+  <div class="la-toolbar">
+    <div class="la-filters">
+      <button class="la-fbtn active" data-cat="all" data-i18n="f_all">全部</button>
+      <button class="la-fbtn" data-cat="baseline" data-i18n="f_base">内置基线</button>
+      <button class="la-fbtn" data-cat="community" data-i18n="f_comm">社区提交</button>
+    </div>
+    <div class="la-filters">
+      <input class="la-input" type="search" id="la-search" placeholder="筛选模型 / 作者 / 架构..." />
+      <select class="la-select" id="la-sort">
+        <option value="total_score" data-i18n="s_total">按总分排序</option>
+        <option value="max_params_used" data-i18n="s_params">按参数量排序</option>
+        <option value="total_cpu_sec" data-i18n="s_cpu">按 CPU 耗时排序</option>
+        <option value="P01">P01</option><option value="P02">P02</option>
+        <option value="P03">P03</option><option value="P04">P04</option>
+        <option value="P05">P05</option><option value="P06">P06</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="la-table-wrap">
+    <table class="la-tbl">
+      <thead>
+        <tr>
+          <th class="c" style="width:30px;">&#10003;</th>
+          <th class="c" style="width:36px;">#</th>
+          <th class="l" data-sort="name" data-i18n="th_model">模型 / 架构</th>
+          <th class="l" data-i18n="th_author">作者</th>
+          <th data-sort="total_score" class="sorted" data-i18n="th_total">总分</th>
+          <th data-sort="P01">P01</th><th data-sort="P02">P02</th><th data-sort="P03">P03</th>
+          <th data-sort="P04">P04</th><th data-sort="P05">P05</th><th data-sort="P06">P06</th>
+          <th data-sort="max_params_used" data-i18n="th_params">参数量</th>
+          <th data-sort="total_cpu_sec" data-i18n="th_cpu">CPU (s)</th>
+          <th class="c" data-i18n="th_status">状态</th>
+        </tr>
+      </thead>
+      <tbody id="la-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- Compare Drawer -->
+  <div class="la-cmp-wrap" id="la-cmp">
+    <div class="la-chart-head">
+      <div class="la-chart-title" data-i18n="cmp_title">选中模型横向剖面对比</div>
+      <button class="la-fbtn" id="la-cmp-clear" data-i18n="cmp_clear">清除</button>
+    </div>
+    <svg id="svg-compare" class="la-svg" viewBox="0 0 780 175"></svg>
+  </div>
+
+  <!-- Baselines Reference & Submit -->
+  <div class="la-sec-head">
+    <h2 data-i18n="sec_ref">内置基线与经典模型对照 / 提交方式</h2>
+    <span class="la-sec-meta" data-i18n="sec_ref_meta">纯 NumPy &middot; V_ALIGN = 264</span>
+  </div>
+
+  <div class="la-two-col">
+    <div class="la-table-wrap">
+      <table class="la-tbl">
+        <thead>
+          <tr>
+            <th class="l" data-i18n="rh_base">基线实现</th>
+            <th class="l" data-i18n="rh_classic">对应经典家族</th>
+            <th class="l" data-i18n="rh_spec">结构特征</th>
+          </tr>
+        </thead>
+        <tbody id="la-ref-tbody"></tbody>
+      </table>
+    </div>
+    <div>
+      <div class="la-mini-tabs">
+        <button id="tab-dev" class="active" data-i18n="tab_dev">开发者</button>
+        <button id="tab-agent" data-i18n="tab_agent">AI Agent</button>
+      </div>
+      <pre class="la-pre la-mono" id="la-cmd"></pre>
+      <p class="la-note" id="la-note"></p>
     </div>
   </div>
 </div>
+
+<div class="la-tip" id="la-tip"></div>
 
 <script>
 (function() {
   const REMOTE_URL = "https://raw.githubusercontent.com/JachinShen/LeetArch/main/leaderboard/leaderboard.json";
   const FALLBACK_DATA = {{ site.data.leetarch_leaderboard | jsonify }};
   const PROBLEMS = ["P01", "P02", "P03", "P04", "P05", "P06"];
+  const PALETTE = ["#0f766e", "#1d4ed8", "#c2410c", "#44403c", "#0369a1", "#b45309"];
+
+  const CLASSIC_MAP = {
+    "RoPE-Transformer (Baseline)": "Llama / GPT-NeoX",
+    "MinGRU (Baseline)": "MinGRU / Mamba-RWKV family",
+    "Dilated-Conv (Baseline)": "WaveNet / ByteNet"
+  };
 
   const I18N = {
     zh: {
-      hero_title: "LeetArch 架构在线判题排行榜",
-      hero_sub: "面向无显卡 CPU 缓存亲和环境与 AI Agent 自动刷榜的 ≤ 1,000,000 参数神经网络架构基准，全量采用确定性程序化 Verifier 与全 256 字节双射盲测。",
-      cta_submit: "提交架构 PR →",
-      cta_paper: "技术白皮书",
-      cta_agent: "AI Agent 协议",
-      kpi_models: "上榜模型数",
-      kpi_models_hint: "通过隔离沙箱与盲测校验",
-      kpi_top: "当前最高总分",
-      kpi_top_hint: "P01–P06 等权百分制均分",
-      kpi_smallest: "最轻量参数",
-      kpi_smallest_hint: "硬红线 1,000,000 (4 MiB)",
-      kpi_fastest: "最快 CPU 耗时",
-      kpi_fastest_hint: "单核线程固定运行",
-      tbl_title: "总榜排名（点击表头排序，勾选可横向对比）",
-      cat_all: "全部",
-      cat_baseline: "内置基线",
-      cat_community: "社区提交",
-      search_ph: "搜索模型 / 作者 / 架构...",
-      sort_score: "排序：总分 (高→低)",
-      sort_params: "排序：参数量 (少→多)",
-      sort_cpu: "排序：CPU 耗时 (快→慢)",
+      title: "LeetArch 架构在线判题排行榜",
+      subtitle: "≤ 1,000,000 参数硬红线、CPU 缓存亲和、全 256 字节双射盲测。聚焦能力得分、参数效率与真实 CPU 耗时的多维可视化对照。",
+      link_repo: "GitHub 仓库",
+      link_wp: "技术白皮书",
+      link_agent: "AGENT.md",
+      m_models: "已评测架构",
+      m_top: "最高综合得分",
+      m_top_sub: "P01–P06 等权满分 100.00",
+      m_params: "最小参数量",
+      m_params_sub: "硬上限 1,000,000 / 4 MiB",
+      m_cpu: "最快总耗时",
+      m_cpu_sub: "单核 BLAS 固定线程",
+      sec_overview: "核心指标总览（AA Index 视图）",
+      c1_title: "LeetArch 综合指数排名",
+      c1_sub: "P01–P06 等权均分 (Full-S₂₅₆ 盲测)",
+      c1_abs: "总分",
+      c1_eff: "分/100K",
+      c2_title: "帕累托效率象限",
+      c2_sub: "越靠左上角效率越高",
+      c2_xp: "参数量",
+      c2_xc: "CPU 耗时",
+      c3_title: "分题能力剖面 (P01–P06)",
+      c4_title: "参数预算占用 vs. 1M 上限",
+      c5_title: "单核 CPU 耗时对比 (s)",
+      sec_table: "完整评测明细表",
+      sec_table_meta: "点击列名排序 · 勾选模型展开对比",
+      f_all: "全部",
+      f_base: "内置基线",
+      f_comm: "社区提交",
+      search_ph: "筛选模型 / 作者 / 架构...",
+      s_total: "按总分排序",
+      s_params: "按参数量排序",
+      s_cpu: "按 CPU 耗时排序",
       th_model: "模型 / 架构",
       th_author: "作者",
-      th_total: "总分 / 100",
+      th_total: "总分",
       th_params: "参数量",
       th_cpu: "CPU (s)",
       th_status: "状态",
-      cmp_title: "模型横向对比",
-      cmp_clear: "清空选择",
-      chart_title: "效率散点图：得分 vs. 资源占用",
-      chart_x_params: "X 轴：参数量",
-      chart_x_cpu: "X 轴：CPU 耗时",
-      chart_hint: "越靠左上角代表资源效率越高（更少参数或更短耗时拿到更高分）。",
-      base_title: "内置中立基线与经典模型对照（V_ALIGN = 264，纯 NumPy）",
-      prob_title: "P01–P06 题库一览（v1.0 等权 100 分制）",
-      sub_title: "如何提交你的架构",
-      tab_human: "开发者",
+      cmp_title: "选中模型横向剖面对比",
+      cmp_clear: "清除",
+      sec_ref: "内置基线与经典模型对照 / 提交方式",
+      sec_ref_meta: "纯 NumPy · V_ALIGN = 264",
+      rh_base: "基线实现",
+      rh_classic: "对应经典家族",
+      rh_spec: "结构与特征",
+      tab_dev: "开发者",
       tab_agent: "AI Agent",
       live_ok: "已实时同步 GitHub",
-      live_fallback: "当前显示本地快照",
-      live_sync: "快照已加载，正在同步 GitHub...",
-      no_match: "没有符合条件的提交记录。",
-      updated_prefix: "更新时间：",
-      sub_human_desc: "Fork 仓库后在 submissions/ 下新增你的 Solution 文件，本地跑通 audit 预检即可发起 Pull Request，CI 会自动执行 Full-S₂₅₆ 盲测并生成签名成绩单。",
-      sub_agent_desc: "把仓库交给你的 AI Coding Agent（Claude Code / Gemini CLI / Cursor / OpenHands），遵循 AGENT.md 协议自主迭代架构：",
-      baselines: [
-        {
-          name: "RoPE-Transformer",
-          ref: "对应经典：Llama / GPT-NeoX（Pre-LN + RMSNorm + RoPE + SiLU FFN）",
-          desc: "稠密因果多头注意力标杆（2 层，d=96，4 头，d_ff=256，约 198K 参数）。同分布查账与精确寻址强，但长度外推与长前缀成本高。"
-        },
-        {
-          name: "MinGRU",
-          ref: "对应经典：MinGRU / 轻量门控循环与线性 SSM（如 Mamba / RWKV 家族）",
-          desc: "极简门控递推扫描（3 层，d=128，约 182K 参数）。CPU 吞吐与长度外推极稳，但多键反复覆写与跨轮状态抗冲刷容易碰到容量瓶颈。"
-        },
-        {
-          name: "Dilated-Conv",
-          ref: "对应经典：WaveNet / ByteNet 多尺度因果膨胀门控卷积",
-          desc: "多尺度膨胀卷积（3 层，dilation=1,2,4，d=128，约 231K 参数）。局部缓存命中率与计算效率高，但缺乏远距动态路由绑定。"
-        }
-      ],
-      probs: [
-        { id: "P01", name: "Carry-Addition 原生进位加法", desc: "不等长加法、连续进位雪崩、多行历史干扰、零样本 4 位数外推。" },
-        { id: "P02", name: "Precedence-Math 四则与方程", desc: "嵌套括号优先级、DualExact 括号翻转双对校验、分数约分与一步消元。" },
-        { id: "P03", name: "Key-Value-Ledger 动态账本", desc: "多行记账、同键多次覆写擦除、2.5x 长账本 OOD 外推。" },
-        { id: "P04", name: "Schema-JSON 双语结构生成", desc: "中英指令转严格 2 空格多行 JSON、条件禁填字段、含噪流与在线 RLVR。" },
-        { id: "P05", name: "Closed-Loop-Tool 两轮闭环", desc: "首轮查库→沙箱 OBS→次轮差额补货，含反事实双观测 DualExact。" },
-        { id: "P06", name: "Fast-Rule-Distill 临时新规内化", desc: "零样本新规翻转、未见 API 拷贝、百步无标签自蒸馏保持率。" }
+      live_fb: "本地快照",
+      live_sync: "同步中...",
+      updated: "更新时间：",
+      no_row: "暂无匹配记录",
+      note_dev: "PR 不得修改 leetarch/、problems/、judge_config.json 与 workflow，CI 会自动执行盲测。",
+      note_agent: "将仓库交给 Coding Agent，按 AGENT.md 协议自主迭代并提交 scorecard.json。",
+      refs: [
+        ["RoPE-Transformer", "Llama / GPT-NeoX", "2L, d=96, 4H, d_ff=256 (198K) · 稠密因果注意力"],
+        ["MinGRU", "MinGRU / 线性 SSM", "3L, d=128 (182K) · 门控递推，外推稳、覆写弱"],
+        ["Dilated-Conv", "WaveNet / ByteNet", "3L, dil=(1,2,4), d=128 (231K) · 局部高吞吐"]
       ]
     },
     en: {
-      hero_title: "LeetArch Architecture OJ Leaderboard",
-      hero_sub: "CPU-cache-friendly ≤ 1,000,000 parameter neural architecture benchmark built for independent researchers and AI Coding Agents, with deterministic verifiers and Full-S₂₅₆ blind cipher judging.",
-      cta_submit: "Submit Architecture PR →",
-      cta_paper: "Whitepaper",
-      cta_agent: "AGENT.md Protocol",
-      kpi_models: "Submissions",
-      kpi_models_hint: "Verified in isolated sandbox",
-      kpi_top: "Top Total Score",
-      kpi_top_hint: "Equal-weight avg (P01–P06)",
-      kpi_smallest: "Smallest Model",
-      kpi_smallest_hint: "Hard cap 1,000,000 (4 MiB)",
-      kpi_fastest: "Fastest CPU Time",
-      kpi_fastest_hint: "Single-thread pinned run",
-      tbl_title: "Rankings (click headers to sort, check rows to compare)",
-      cat_all: "All",
-      cat_baseline: "Baselines",
-      cat_community: "Community",
+      title: "LeetArch Architecture Leaderboard",
+      subtitle: "Hard ≤ 1,000,000 parameter cap, CPU-cache-friendly execution, Full-S₂₅₆ blind byte-cipher judging. Multi-dimensional comparison of accuracy, parameter efficiency, and CPU latency.",
+      link_repo: "GitHub Repo",
+      link_wp: "Whitepaper",
+      link_agent: "AGENT.md",
+      m_models: "Evaluated Models",
+      m_top: "Top Index Score",
+      m_top_sub: "Equal-weight avg (0–100)",
+      m_params: "Smallest Model",
+      m_params_sub: "Cap: 1,000,000 / 4 MiB",
+      m_cpu: "Fastest Total CPU",
+      m_cpu_sub: "Single-thread pinned BLAS",
+      sec_overview: "Index Overview (AA Index View)",
+      c1_title: "LeetArch Index Ranking",
+      c1_sub: "Equal-weight P01–P06 (Full-S₂₅₆ blind)",
+      c1_abs: "Score",
+      c1_eff: "Pts/100K",
+      c2_title: "Pareto Efficiency Quadrant",
+      c2_sub: "Top-left is better",
+      c2_xp: "Params",
+      c2_xc: "CPU Time",
+      c3_title: "Task Profile (P01–P06)",
+      c4_title: "Parameter Budget vs. 1M Cap",
+      c5_title: "Single-Core CPU Time (s)",
+      sec_table: "Detailed Evaluation Matrix",
+      sec_table_meta: "Click headers to sort · Check rows to compare",
+      f_all: "All",
+      f_base: "Baselines",
+      f_comm: "Community",
       search_ph: "Filter model / author / arch...",
-      sort_score: "Sort: Score (high → low)",
-      sort_params: "Sort: Params (low → high)",
-      sort_cpu: "Sort: CPU Time (fast → slow)",
+      s_total: "Sort: Score",
+      s_params: "Sort: Params",
+      s_cpu: "Sort: CPU Time",
       th_model: "Model / Architecture",
       th_author: "Author",
-      th_total: "Total / 100",
+      th_total: "Score",
       th_params: "Params",
       th_cpu: "CPU (s)",
       th_status: "Status",
-      cmp_title: "Side-by-Side Comparison",
+      cmp_title: "Selected Models Comparison",
       cmp_clear: "Clear",
-      chart_title: "Efficiency Scatter: Score vs. Resource",
-      chart_x_params: "X: Parameters",
-      chart_x_cpu: "X: CPU Time",
-      chart_hint: "Top-left is better: higher score with fewer parameters or lower CPU time.",
-      base_title: "Built-in Neutral Baselines & Classic Counterparts (V_ALIGN = 264, Pure NumPy)",
-      prob_title: "P01–P06 Benchmark Suite (v1.0 Equal-Weight 100 pts)",
-      sub_title: "How to Submit Your Design",
-      tab_human: "Developer",
+      sec_ref: "Built-in Baselines & Classic Counterparts / Submit",
+      sec_ref_meta: "Pure NumPy · V_ALIGN = 264",
+      rh_base: "Baseline",
+      rh_classic: "Classic Family",
+      rh_spec: "Spec & Bias",
+      tab_dev: "Developer",
       tab_agent: "AI Agent",
       live_ok: "Live from GitHub",
-      live_fallback: "Showing local snapshot",
-      live_sync: "Snapshot loaded, syncing GitHub...",
-      no_match: "No matching submissions found.",
-      updated_prefix: "Last updated: ",
-      sub_human_desc: "Fork the repo, add your Solution under submissions/, pass the local audit, and open a PR. GitHub Actions runs Full-S₂₅₆ blind evaluation automatically.",
-      sub_agent_desc: "Point your AI Coding Agent (Claude Code / Gemini CLI / Cursor / OpenHands) at the repo and follow AGENT.md:",
-      baselines: [
-        {
-          name: "RoPE-Transformer",
-          ref: "Classic: Llama / GPT-NeoX (Pre-LN + RMSNorm + RoPE + SiLU FFN)",
-          desc: "Dense causal multi-head attention reference (2L, d=96, 4H, d_ff=256, ~198K params). Strong in-distribution lookup, higher cost on long prefixes."
-        },
-        {
-          name: "MinGRU",
-          ref: "Classic: MinGRU / Gated Recurrence & Linear SSM (Mamba / RWKV family)",
-          desc: "Minimal gated recurrent scan (3L, d=128, ~182K params). Very fast on CPU and steady on length extrapolation, challenged by repeated overwrites."
-        },
-        {
-          name: "Dilated-Conv",
-          ref: "Classic: WaveNet / ByteNet Multi-Scale Causal Dilated Gated ConvNet",
-          desc: "Causal dilated convolutions (3L, dilations=1,2,4, d=128, ~231K params). High cache locality and throughput, weaker on long-range dynamic routing."
-        }
-      ],
-      probs: [
-        { id: "P01", name: "Carry-Addition", desc: "Unequal-length addition, carry avalanche, multiline history, 4-digit OOD." },
-        { id: "P02", name: "Precedence-Math", desc: "Nested parentheses, DualExact flip pairs, fraction reduction & linear eq." },
-        { id: "P03", name: "Key-Value-Ledger", desc: "Multi-line ledger, repeated key overwrites, 2.5x long-ledger OOD." },
-        { id: "P04", name: "Schema-JSON", desc: "Bilingual instructions to strict 2-space multiline JSON, noisy stream + RLVR." },
-        { id: "P05", name: "Closed-Loop-Tool", desc: "Two-turn query → sandbox OBS → restock diff, counterfactual DualExact." },
-        { id: "P06", name: "Fast-Rule-Distill", desc: "Zero-shot rule flip, unseen API copy, 100-step bare self-distillation." }
+      live_fb: "Local snapshot",
+      live_sync: "Syncing...",
+      updated: "Updated: ",
+      no_row: "No matching entries",
+      note_dev: "PRs must not edit leetarch/, problems/, judge_config.json, or workflows. CI runs blind eval automatically.",
+      note_agent: "Point your AI Coding Agent at the repo and iterate following AGENT.md.",
+      refs: [
+        ["RoPE-Transformer", "Llama / GPT-NeoX", "2L, d=96, 4H, d_ff=256 (198K) · dense causal attn"],
+        ["MinGRU", "MinGRU / Linear SSM", "3L, d=128 (182K) · gated scan, steady extrap."],
+        ["Dilated-Conv", "WaveNet / ByteNet", "3L, dil=(1,2,4), d=128 (231K) · local throughput"]
       ]
     }
   };
 
   let lang = "zh";
-  let category = "all";
+  let cat = "all";
   let sortKey = "total_score";
   let sortAsc = false;
-  let chartAxis = "max_params_used";
-  let subTab = "human";
+  let c1Mode = "abs";
+  let c2Axis = "max_params_used";
+  let cmdTab = "dev";
   let entries = [];
-  let selectedNames = new Set();
+  let selected = new Set();
   let syncState = "sync";
   let updatedAt = "";
 
-  const root = document.getElementById("la-root");
-  const ARCH_HINTS = {
-    "RoPE-Transformer (Baseline)": "Llama / GPT-NeoX",
-    "MinGRU (Baseline)": "MinGRU / Linear SSM",
-    "Dilated-Conv (Baseline)": "WaveNet / ByteNet"
-  };
+  const tip = document.getElementById("la-tip");
+  const shortName = n => String(n || "").replace(" (Baseline)", "");
+  const fmt = n => typeof n === "number" ? n.toLocaleString("en-US") : "-";
+  const colorOf = idx => PALETTE[idx % PALETTE.length];
+  const t = k => I18N[lang][k];
 
-  function t(key) { return I18N[lang][key]; }
-  function fmtNum(n) { return typeof n === "number" ? n.toLocaleString("en-US") : "-"; }
-  function getVal(e, key) {
-    if (PROBLEMS.includes(key)) return Number((e.problem_scores && e.problem_scores[key]) || 0);
-    if (key === "name") return String(e.name || "");
-    return Number(e[key] || 0);
+  function showTip(ev, html) {
+    tip.innerHTML = html;
+    tip.style.display = "block";
+    tip.style.left = (ev.clientX + 12) + "px";
+    tip.style.top = (ev.clientY + 12) + "px";
+  }
+  function hideTip() { tip.style.display = "none"; }
+
+  function bindTips(container) {
+    container.querySelectorAll("[data-tip]").forEach(el => {
+      el.addEventListener("mousemove", ev => showTip(ev, el.getAttribute("data-tip")));
+      el.addEventListener("mouseleave", hideTip);
+    });
   }
 
-  function scoreCellBg(v) {
-    if (v <= 0) return "transparent";
-    const alpha = Math.min(0.28, 0.04 + (v / 100) * 0.24);
-    return `rgba(79, 70, 229, ${alpha.toFixed(3)})`;
+  function val(e, k) {
+    if (PROBLEMS.includes(k)) return Number((e.problem_scores && e.problem_scores[k]) || 0);
+    if (k === "name") return String(e.name || "");
+    return Number(e[k] || 0);
   }
 
-  function applyStaticI18n() {
+  function applyI18n() {
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const k = el.getAttribute("data-i18n");
-      if (I18N[lang][k] && typeof I18N[lang][k] === "string") el.textContent = I18N[lang][k];
+      if (typeof I18N[lang][k] === "string") el.textContent = I18N[lang][k];
     });
     document.getElementById("la-search").placeholder = t("search_ph");
-    document.getElementById("la-lang-zh").classList.toggle("active", lang === "zh");
-    document.getElementById("la-lang-en").classList.toggle("active", lang === "en");
+    document.getElementById("btn-zh").classList.toggle("active", lang === "zh");
+    document.getElementById("btn-en").classList.toggle("active", lang === "en");
+    document.getElementById("m-sync").textContent =
+      syncState === "live" ? t("live_ok") : syncState === "fb" ? t("live_fb") : t("live_sync");
+    if (updatedAt) document.getElementById("la-updated-meta").textContent = t("updated") + updatedAt;
 
-    const dot = document.getElementById("la-sync-dot");
-    dot.classList.toggle("local", syncState !== "live");
-    document.getElementById("la-sync-text").textContent =
-      syncState === "live" ? t("live_ok") : syncState === "fallback" ? t("live_fallback") : t("live_sync");
-
-    if (updatedAt) {
-      document.getElementById("la-updated").textContent = t("updated_prefix") + updatedAt + " · leaderboard/leaderboard.json";
-    }
-
-    document.getElementById("la-baselines-grid").innerHTML = I18N[lang].baselines.map(b => `
-      <div class="la-card">
-        <div class="la-card-ref">${b.ref}</div>
-        <h4>${b.name}</h4>
-        <p>${b.desc}</p>
-      </div>
+    document.getElementById("la-ref-tbody").innerHTML = I18N[lang].refs.map(r => `
+      <tr>
+        <td class="l"><strong>${r[0]}</strong></td>
+        <td class="l">${r[1]}</td>
+        <td class="l" style="color:var(--ink-2); white-space:normal;">${r[2]}</td>
+      </tr>
     `).join("");
 
-    document.getElementById("la-problems-grid").innerHTML = I18N[lang].probs.map(p => `
-      <div class="la-card">
-        <div class="la-card-ref">${p.id} · 100 pts</div>
-        <h4>${p.name}</h4>
-        <p>${p.desc}</p>
-      </div>
-    `).join("");
-
-    renderSubmitTab();
+    renderCmdTab();
   }
 
-  function renderSubmitTab() {
-    document.getElementById("la-tab-human").classList.toggle("active", subTab === "human");
-    document.getElementById("la-tab-agent").classList.toggle("active", subTab === "agent");
-    if (subTab === "human") {
-      document.getElementById("la-sub-desc").textContent = t("sub_human_desc");
-      document.getElementById("la-sub-code").textContent =
+  function renderCmdTab() {
+    document.getElementById("tab-dev").classList.toggle("active", cmdTab === "dev");
+    document.getElementById("tab-agent").classList.toggle("active", cmdTab === "agent");
+    if (cmdTab === "dev") {
+      document.getElementById("la-cmd").textContent =
 `git clone https://github.com/JachinShen/LeetArch.git
-cd LeetArch
-# Optional on NixOS: nix develop
-pip install -r requirements.txt
+cd LeetArch && nix develop   # or: pip install -r requirements.txt
 python3 leetarch.py audit submissions/solution.py
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 leetarch.py submit submissions/solution.py --fast`;
+      document.getElementById("la-note").textContent = t("note_dev");
     } else {
-      document.getElementById("la-sub-desc").textContent = t("sub_agent_desc");
-      document.getElementById("la-sub-code").textContent =
-`# Autonomous loop (see AGENT.md)
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 leetarch.py dev --problem P04 --fast
+      document.getElementById("la-cmd").textContent =
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 leetarch.py dev --problem P04 --fast
 python3 leetarch.py audit submissions/solution.py
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 leetarch.py submit submissions/solution.py --fast`;
+      document.getElementById("la-note").textContent = t("note_agent");
     }
   }
 
-  function renderKPIs() {
-    document.getElementById("la-kpi-count").textContent = String(entries.length);
+  function renderStrip() {
+    document.getElementById("m-count").textContent = String(entries.length);
     const ac = entries.filter(e => e.status === "AC");
-    if (ac.length) {
-      document.getElementById("la-kpi-top").textContent = Math.max(...ac.map(e => Number(e.total_score || 0))).toFixed(2);
-      document.getElementById("la-kpi-minparams").textContent = fmtNum(Math.min(...ac.map(e => Number(e.max_params_used || 0))));
-      document.getElementById("la-kpi-mincpu").textContent = Math.min(...ac.map(e => Number(e.total_cpu_sec || 0))).toFixed(2) + "s";
-    } else {
-      document.getElementById("la-kpi-top").textContent = "-";
-      document.getElementById("la-kpi-minparams").textContent = "-";
-      document.getElementById("la-kpi-mincpu").textContent = "-";
-    }
+    if (!ac.length) return;
+    document.getElementById("m-top").textContent = Math.max(...ac.map(e => Number(e.total_score || 0))).toFixed(2);
+    document.getElementById("m-params").textContent = fmt(Math.min(...ac.map(e => Number(e.max_params_used || 0))));
+    document.getElementById("m-cpu").textContent = Math.min(...ac.map(e => Number(e.total_cpu_sec || 0))).toFixed(2) + "s";
   }
 
-  function filteredAndSorted() {
+  function renderIndexChart() {
+    const svg = document.getElementById("svg-index");
+    document.getElementById("c1-mode-abs").classList.toggle("active", c1Mode === "abs");
+    document.getElementById("c1-mode-eff").classList.toggle("active", c1Mode === "eff");
+
+    const rows = entries.map((e, i) => {
+      const score = Number(e.total_score || 0);
+      const eff = score / Math.max(0.1, Number(e.max_params_used || 1) / 100000);
+      return { e, i, metric: c1Mode === "abs" ? score : eff };
+    }).sort((a, b) => b.metric - a.metric);
+
+    const W = 460, padL = 132, padR = 54, padT = 16, padB = 26;
+    const rowH = Math.min(44, Math.max(26, (220 - padT - padB) / Math.max(1, rows.length)));
+    const H = Math.max(160, padT + padB + rows.length * rowH);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+    const maxM = Math.max(0.5, ...rows.map(r => r.metric)) * 1.18;
+    const plotW = W - padL - padR;
+
+    let out = "";
+    for (let g = 0; g <= 4; g++) {
+      const gx = padL + (plotW * g) / 4;
+      const gv = ((maxM * g) / 4).toFixed(2);
+      out += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${H - padB}" stroke="#e4e4e7" stroke-width="1"/>`;
+      out += `<text x="${gx}" y="${H - 8}" text-anchor="middle" font-size="9" fill="#71717a" font-family="monospace">${gv}</text>`;
+    }
+
+    rows.forEach((r, idx) => {
+      const y = padT + idx * rowH + rowH * 0.22;
+      const bh = Math.max(14, rowH * 0.56);
+      const bw = Math.max(2, (r.metric / maxM) * plotW);
+      const col = colorOf(r.i);
+      const label = shortName(r.e.name);
+      const tipHtml = `<strong>${r.e.name}</strong><br/>Score: ${Number(r.e.total_score).toFixed(2)}<br/>Params: ${fmt(r.e.max_params_used)}<br/>CPU: ${Number(r.e.total_cpu_sec).toFixed(2)}s`;
+      out += `<text x="${padL - 8}" y="${y + bh * 0.68}" text-anchor="end" font-size="10.5" font-weight="600" fill="#111111">${label}</text>`;
+      out += `<rect x="${padL}" y="${y}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}" data-tip="${tipHtml.replace(/"/g, '&quot;')}"/>`;
+      out += `<text x="${(padL + bw + 6).toFixed(1)}" y="${y + bh * 0.68}" font-size="10" font-weight="700" fill="#111111" font-family="monospace">${r.metric.toFixed(2)}</text>`;
+    });
+
+    svg.innerHTML = out;
+    bindTips(svg);
+  }
+
+  function renderScatter() {
+    const svg = document.getElementById("svg-scatter");
+    const isP = c2Axis === "max_params_used";
+    document.getElementById("c2-x-params").classList.toggle("active", isP);
+    document.getElementById("c2-x-cpu").classList.toggle("active", !isP);
+
+    const W = 380, H = 220, padL = 44, padR = 20, padT = 18, padB = 34;
+    const pW = W - padL - padR, pH = H - padT - padB;
+    const maxX = Math.max(isP ? 280000 : 10, ...entries.map(e => Number(e[c2Axis] || 0))) * 1.15;
+    const maxY = Math.max(0.5, ...entries.map(e => Number(e.total_score || 0))) * 1.3;
+    const sx = v => padL + (v / maxX) * pW;
+    const sy = v => padT + pH - (v / maxY) * pH;
+
+    let out = "";
+    // Ideal top-left zone subtle tint
+    out += `<rect x="${padL}" y="${padT}" width="${pW * 0.45}" height="${pH * 0.45}" fill="#0f766e" fill-opacity="0.05"/>`;
+    for (let g = 0; g <= 4; g++) {
+      const gy = padT + (pH * g) / 4;
+      const gx = padL + (pW * g) / 4;
+      out += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#e4e4e7"/>`;
+      out += `<text x="${padL - 6}" y="${gy + 3}" text-anchor="end" font-size="9" fill="#71717a" font-family="monospace">${((maxY * (4 - g)) / 4).toFixed(2)}</text>`;
+      out += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${padT + pH}" stroke="#e4e4e7"/>`;
+      const xl = isP ? Math.round((maxX * g) / 4000) + "K" : ((maxX * g) / 4).toFixed(1) + "s";
+      out += `<text x="${gx}" y="${padT + pH + 14}" text-anchor="middle" font-size="9" fill="#71717a" font-family="monospace">${xl}</text>`;
+    }
+    out += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + pH}" stroke="#3f3f46"/>`;
+    out += `<line x1="${padL}" y1="${padT + pH}" x2="${W - padR}" y2="${padT + pH}" stroke="#3f3f46"/>`;
+
+    // Pareto frontier (lower x, higher y)
+    const sorted = entries.map((e, i) => ({ x: Number(e[c2Axis] || 0), y: Number(e.total_score || 0), e, i })).sort((a, b) => a.x - b.x || b.y - a.y);
+    const frontier = [];
+    let bestY = -1;
+    sorted.forEach(p => { if (p.y > bestY) { frontier.push(p); bestY = p.y; } });
+    if (frontier.length > 1) {
+      const pts = frontier.map(p => `${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(" ");
+      out += `<polyline points="${pts}" fill="none" stroke="#71717a" stroke-width="1" stroke-dasharray="3 3"/>`;
+    }
+
+    sorted.forEach(p => {
+      const cx = sx(p.x), cy = sy(p.y), col = colorOf(p.i);
+      const tipHtml = `<strong>${p.e.name}</strong><br/>Score: ${p.y.toFixed(2)}<br/>${isP ? "Params: " + fmt(p.x) : "CPU: " + p.x.toFixed(2) + "s"}`;
+      out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="${col}" stroke="#ffffff" stroke-width="1.5" data-tip="${tipHtml.replace(/"/g, '&quot;')}"/>`;
+      out += `<text x="${(cx + 8).toFixed(1)}" y="${(cy - 6).toFixed(1)}" font-size="9" font-weight="600" fill="#111111">${shortName(p.e.name)}</text>`;
+    });
+
+    out += `<text x="${padL + pW / 2}" y="${H - 4}" text-anchor="middle" font-size="9.5" fill="#52525b">${isP ? (lang === "zh" ? "参数量" : "Parameters") : (lang === "zh" ? "CPU 耗时 (s)" : "CPU Time (s)")}</text>`;
+    svg.innerHTML = out;
+    bindTips(svg);
+
+    document.getElementById("scatter-legend").innerHTML = entries.map((e, i) =>
+      `<span><i class="la-swatch" style="background:${colorOf(i)};"></i>${shortName(e.name)}</span>`
+    ).join("");
+  }
+
+  function renderSlicesChart() {
+    const svg = document.getElementById("svg-slices");
+    const W = 320, H = 185, padL = 32, padR = 10, padT = 14, padB = 26;
+    const pW = W - padL - padR, pH = H - padT - padB;
+    const maxV = Math.max(2, ...entries.flatMap(e => PROBLEMS.map(p => Number((e.problem_scores && e.problem_scores[p]) || 0)))) * 1.15;
+    const grpW = pW / PROBLEMS.length;
+    const n = Math.max(1, entries.length);
+    const barW = Math.min(12, (grpW - 10) / n);
+
+    let out = "";
+    for (let g = 0; g <= 4; g++) {
+      const gy = padT + (pH * g) / 4;
+      out += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#e4e4e7"/>`;
+      out += `<text x="${padL - 5}" y="${gy + 3}" text-anchor="end" font-size="8.5" fill="#71717a" font-family="monospace">${((maxV * (4 - g)) / 4).toFixed(1)}</text>`;
+    }
+    PROBLEMS.forEach((p, pi) => {
+      const gx = padL + pi * grpW;
+      const startX = gx + (grpW - n * barW) / 2;
+      entries.forEach((e, ei) => {
+        const v = Number((e.problem_scores && e.problem_scores[p]) || 0);
+        const bh = Math.max(1.5, (v / maxV) * pH);
+        const bx = startX + ei * barW;
+        const by = padT + pH - bh;
+        const tipHtml = `<strong>${p}</strong> · ${shortName(e.name)}<br/>Score: ${v.toFixed(2)}`;
+        out += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${(barW - 1).toFixed(1)}" height="${bh.toFixed(1)}" fill="${colorOf(ei)}" data-tip="${tipHtml.replace(/"/g, '&quot;')}"/>`;
+      });
+      out += `<text x="${(gx + grpW / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9" font-weight="600" fill="#3f3f46" font-family="monospace">${p}</text>`;
+    });
+    svg.innerHTML = out;
+    bindTips(svg);
+    document.getElementById("slices-legend").innerHTML = entries.map((e, i) =>
+      `<span><i class="la-swatch" style="background:${colorOf(i)};"></i>${shortName(e.name)}</span>`
+    ).join("");
+  }
+
+  function renderBudgetChart() {
+    const svg = document.getElementById("svg-params");
+    const W = 320, H = 185, padL = 96, padR = 44, padT = 18, padB = 26;
+    const pW = W - padL - padR, pH = H - padT - padB;
+    const limit = 1000000;
+    const rowH = pH / Math.max(1, entries.length);
+
+    let out = "";
+    [0, 250000, 500000, 750000, 1000000].forEach(tick => {
+      const gx = padL + (tick / limit) * pW;
+      out += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${padT + pH}" stroke="${tick === limit ? '#b91c1c' : '#e4e4e7'}" stroke-dasharray="${tick === limit ? '3 2' : ''}"/>`;
+      out += `<text x="${gx}" y="${H - 8}" text-anchor="middle" font-size="8" fill="${tick === limit ? '#b91c1c' : '#71717a'}" font-family="monospace">${tick === limit ? '1M' : Math.round(tick / 1000) + 'K'}</text>`;
+    });
+
+    entries.forEach((e, i) => {
+      const valP = Number(e.max_params_used || 0);
+      const y = padT + i * rowH + rowH * 0.25;
+      const bh = Math.max(14, rowH * 0.5);
+      const bw = Math.min(pW, (valP / limit) * pW);
+      const pct = ((valP / limit) * 100).toFixed(1);
+      const tipHtml = `<strong>${e.name}</strong><br/>${fmt(valP)} / 1,000,000 (${pct}%)`;
+      out += `<text x="${padL - 6}" y="${y + bh * 0.68}" text-anchor="end" font-size="9.5" fill="#111111">${shortName(e.name)}</text>`;
+      out += `<rect x="${padL}" y="${y}" width="${pW}" height="${bh}" fill="#f4f4f5"/>`;
+      out += `<rect x="${padL}" y="${y}" width="${bw.toFixed(1)}" height="${bh}" fill="${colorOf(i)}" data-tip="${tipHtml.replace(/"/g, '&quot;')}"/>`;
+      out += `<text x="${(padL + bw + 4).toFixed(1)}" y="${y + bh * 0.68}" font-size="8.5" fill="#3f3f46" font-family="monospace">${pct}%</text>`;
+    });
+    svg.innerHTML = out;
+    bindTips(svg);
+  }
+
+  function renderCpuChart() {
+    const svg = document.getElementById("svg-cpu");
+    const W = 320, H = 185, padL = 96, padR = 42, padT = 18, padB = 26;
+    const pW = W - padL - padR, pH = H - padT - padB;
+    const sorted = entries.map((e, i) => ({ e, i })).sort((a, b) => Number(a.e.total_cpu_sec || 0) - Number(b.e.total_cpu_sec || 0));
+    const maxC = Math.max(5, ...entries.map(e => Number(e.total_cpu_sec || 0))) * 1.15;
+    const rowH = pH / Math.max(1, sorted.length);
+
+    let out = "";
+    for (let g = 0; g <= 4; g++) {
+      const gx = padL + (pW * g) / 4;
+      out += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${padT + pH}" stroke="#e4e4e7"/>`;
+      out += `<text x="${gx}" y="${H - 8}" text-anchor="middle" font-size="8" fill="#71717a" font-family="monospace">${((maxC * g) / 4).toFixed(0)}s</text>`;
+    }
+    sorted.forEach((item, idx) => {
+      const c = Number(item.e.total_cpu_sec || 0);
+      const y = padT + idx * rowH + rowH * 0.25;
+      const bh = Math.max(14, rowH * 0.5);
+      const bw = Math.max(2, (c / maxC) * pW);
+      const tipHtml = `<strong>${item.e.name}</strong><br/>Total CPU: ${c.toFixed(2)}s`;
+      out += `<text x="${padL - 6}" y="${y + bh * 0.68}" text-anchor="end" font-size="9.5" fill="#111111">${shortName(item.e.name)}</text>`;
+      out += `<rect x="${padL}" y="${y}" width="${bw.toFixed(1)}" height="${bh}" fill="${colorOf(item.i)}" data-tip="${tipHtml.replace(/"/g, '&quot;')}"/>`;
+      out += `<text x="${(padL + bw + 4).toFixed(1)}" y="${y + bh * 0.68}" font-size="8.5" fill="#3f3f46" font-family="monospace">${c.toFixed(2)}s</text>`;
+    });
+    svg.innerHTML = out;
+    bindTips(svg);
+  }
+
+  function renderTable() {
     const q = (document.getElementById("la-search").value || "").trim().toLowerCase();
     let rows = entries.slice();
-    if (category !== "all") {
-      rows = rows.filter(e => (e.category || "community") === category);
-    }
-    if (q) {
-      rows = rows.filter(e =>
-        String(e.name || "").toLowerCase().includes(q) ||
-        String(e.author || "").toLowerCase().includes(q) ||
-        String(ARCH_HINTS[e.name] || "").toLowerCase().includes(q)
-      );
-    }
+    if (cat !== "all") rows = rows.filter(e => (e.category || "community") === cat);
+    if (q) rows = rows.filter(e =>
+      String(e.name || "").toLowerCase().includes(q) ||
+      String(e.author || "").toLowerCase().includes(q) ||
+      String(CLASSIC_MAP[e.name] || "").toLowerCase().includes(q)
+    );
     rows.sort((a, b) => {
-      const av = getVal(a, sortKey);
-      const bv = getVal(b, sortKey);
+      const av = val(a, sortKey), bv = val(b, sortKey);
       if (sortKey === "name") return sortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
       if (av !== bv) return sortAsc ? av - bv : bv - av;
       if (a.total_score !== b.total_score) return b.total_score - a.total_score;
       if (a.max_params_used !== b.max_params_used) return a.max_params_used - b.max_params_used;
       return a.total_cpu_sec - b.total_cpu_sec;
     });
-    return rows;
-  }
 
-  function renderTable() {
-    const rows = filteredAndSorted();
+    document.querySelectorAll("table.la-tbl th[data-sort]").forEach(th =>
+      th.classList.toggle("sorted", th.getAttribute("data-sort") === sortKey)
+    );
+
     const tbody = document.getElementById("la-tbody");
     if (!rows.length) {
-      tbody.innerHTML = `<tr><td colspan="14" class="center">${t("no_match")}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="14" class="c">${t("no_row")}</td></tr>`;
       return;
     }
-
-    document.querySelectorAll("table.la-table th[data-sort]").forEach(th => {
-      th.classList.toggle("sorted", th.getAttribute("data-sort") === sortKey);
-    });
-
     tbody.innerHTML = rows.map((e, i) => {
-      const rank = i + 1;
-      const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : String(rank);
-      const cat = e.category || "community";
-      const badgeHtml = cat === "baseline"
-        ? `<span class="la-badge baseline">baseline</span>`
-        : `<span class="la-badge community">community</span>`;
-      const archHint = e.classic_ref || ARCH_HINTS[e.name] || "";
-      const nameHtml = e.url
-        ? `<a class="la-model-name" href="${e.url}" target="_blank" rel="noopener">${e.name}</a>`
-        : `<span class="la-model-name">${e.name}</span>`;
-      const checked = selectedNames.has(e.name) ? "checked" : "";
-      const total = Number(e.total_score || 0);
-      const params = Number(e.max_params_used || 0);
-      const pct = Math.min(100, (params / 1000000) * 100);
+      const checked = selected.has(e.name) ? "checked" : "";
+      const ref = e.classic_ref || CLASSIC_MAP[e.name] || "";
+      const tag = e.category === "baseline" ? `<span class="la-tag-txt">base</span>` : "";
+      const nm = e.url ? `<a href="${e.url}" target="_blank" rel="noopener">${e.name}</a>` : `<strong>${e.name}</strong>`;
       const pCells = PROBLEMS.map(p => {
-        const v = e.problem_scores && typeof e.problem_scores[p] === "number" ? e.problem_scores[p] : 0;
-        return `<td class="la-mono" style="background:${scoreCellBg(v)};">${v.toFixed(2)}</td>`;
+        const v = Number((e.problem_scores && e.problem_scores[p]) || 0);
+        const shade = v > 0 ? `rgba(15, 118, 110, ${(0.08 + (v / 100) * 0.25).toFixed(2)})` : "transparent";
+        return `<td class="la-mono" style="background:${shade};">${v.toFixed(2)}</td>`;
       }).join("");
-      const statusCls = e.status === "AC" ? "ac" : "fail";
-
+      const stCls = e.status === "AC" ? "la-status-ac" : "la-status-bad";
       return `
         <tr>
-          <td class="center"><input type="checkbox" class="la-cmp-cb" data-name="${e.name}" ${checked} /></td>
-          <td class="center la-mono">${medal}</td>
-          <td class="left">
-            ${nameHtml}${badgeHtml}
-            ${archHint ? `<span class="la-model-meta">${archHint}</span>` : ""}
-          </td>
-          <td class="left">${e.author || "community"}</td>
-          <td>
-            <div class="la-bar-cell">
-              <strong class="la-mono">${total.toFixed(2)}</strong>
-              <div class="la-bar-track"><div class="la-bar-fill" style="width:${Math.max(2, total)}%;"></div></div>
-            </div>
-          </td>
+          <td class="c"><input type="checkbox" class="la-cb" data-name="${e.name}" ${checked}/></td>
+          <td class="c la-mono">${i + 1}</td>
+          <td class="l">${nm}${tag}${ref ? `<span class="la-subline">${ref}</span>` : ""}</td>
+          <td class="l">${e.author || "community"}</td>
+          <td class="la-mono"><strong>${Number(e.total_score || 0).toFixed(2)}</strong></td>
           ${pCells}
-          <td>
-            <div class="la-bar-cell">
-              <span class="la-mono">${fmtNum(params)}</span>
-              <div class="la-bar-track"><div class="la-bar-fill params" style="width:${pct.toFixed(1)}%;"></div></div>
-            </div>
-          </td>
+          <td class="la-mono">${fmt(e.max_params_used)}</td>
           <td class="la-mono">${Number(e.total_cpu_sec || 0).toFixed(2)}</td>
-          <td class="center"><span class="la-badge ${statusCls}">${e.status || "AC"}</span></td>
-        </tr>
-      `;
+          <td class="c"><span class="${stCls}">${e.status || "AC"}</span></td>
+        </tr>`;
     }).join("");
 
-    tbody.querySelectorAll(".la-cmp-cb").forEach(cb => {
-      cb.addEventListener("change", () => {
-        const n = cb.getAttribute("data-name");
-        if (cb.checked) selectedNames.add(n);
-        else selectedNames.delete(n);
-        renderCompare();
-      });
-    });
+    tbody.querySelectorAll(".la-cb").forEach(cb => cb.addEventListener("change", () => {
+      const n = cb.getAttribute("data-name");
+      if (cb.checked) selected.add(n); else selected.delete(n);
+      renderCompare();
+    }));
   }
 
   function renderCompare() {
-    const panel = document.getElementById("la-compare-panel");
-    const chosen = entries.filter(e => selectedNames.has(e.name));
-    if (!chosen.length) {
-      panel.style.display = "none";
-      return;
+    const wrap = document.getElementById("la-cmp");
+    const chosen = entries.map((e, i) => ({ e, i })).filter(x => selected.has(x.e.name));
+    if (!chosen.length) { wrap.style.display = "none"; return; }
+    wrap.style.display = "block";
+    const svg = document.getElementById("svg-compare");
+    const W = 780, H = 175, padL = 44, padR = 16, padT = 18, padB = 34;
+    const pW = W - padL - padR, pH = H - padT - padB;
+    const cats = ["TOTAL", ...PROBLEMS];
+    const maxV = Math.max(2, ...chosen.flatMap(x => [Number(x.e.total_score || 0), ...PROBLEMS.map(p => Number((x.e.problem_scores && x.e.problem_scores[p]) || 0))])) * 1.15;
+    const grpW = pW / cats.length;
+    const bw = Math.min(22, (grpW - 22) / chosen.length);
+
+    let out = "";
+    for (let g = 0; g <= 4; g++) {
+      const gy = padT + (pH * g) / 4;
+      out += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#e4e4e7"/>`;
+      out += `<text x="${padL - 6}" y="${gy + 3}" text-anchor="end" font-size="9" fill="#71717a" font-family="monospace">${((maxV * (4 - g)) / 4).toFixed(2)}</text>`;
     }
-    panel.style.display = "block";
-    document.getElementById("la-compare-grid").innerHTML = chosen.map(e => `
-      <div class="la-compare-card">
-        <div style="font-weight:700; font-size:0.88rem;">${e.name}</div>
-        <div style="font-size:0.74rem; color:var(--la-muted); margin-bottom:0.4rem;">
-          ${fmtNum(e.max_params_used)} params · ${Number(e.total_cpu_sec || 0).toFixed(2)}s
-        </div>
-        <div class="la-compare-row"><strong>Total</strong><strong class="la-mono">${Number(e.total_score || 0).toFixed(2)}</strong></div>
-        ${PROBLEMS.map(p => {
-          const v = Number((e.problem_scores && e.problem_scores[p]) || 0);
-          return `<div class="la-compare-row"><span>${p}</span><span class="la-mono">${v.toFixed(2)}</span></div>`;
-        }).join("")}
-      </div>
-    `).join("");
+    cats.forEach((c, ci) => {
+      const gx = padL + ci * grpW;
+      const sx = gx + (grpW - chosen.length * bw) / 2;
+      chosen.forEach((x, xi) => {
+        const v = c === "TOTAL" ? Number(x.e.total_score || 0) : Number((x.e.problem_scores && x.e.problem_scores[c]) || 0);
+        const bh = Math.max(2, (v / maxV) * pH);
+        const by = padT + pH - bh;
+        out += `<rect x="${(sx + xi * bw).toFixed(1)}" y="${by.toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${bh.toFixed(1)}" fill="${colorOf(x.i)}"/>`;
+        out += `<text x="${(sx + xi * bw + (bw - 2) / 2).toFixed(1)}" y="${(by - 3).toFixed(1)}" text-anchor="middle" font-size="8" font-family="monospace" fill="#111111">${v.toFixed(2)}</text>`;
+      });
+      out += `<text x="${(gx + grpW / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111111" font-family="monospace">${c}</text>`;
+    });
+    svg.innerHTML = out;
   }
 
-  function renderChart() {
-    const svg = document.getElementById("la-chart");
-    const isParams = chartAxis === "max_params_used";
-    document.getElementById("la-chart-params").classList.toggle("active", isParams);
-    document.getElementById("la-chart-cpu").classList.toggle("active", !isParams);
-
-    const W = 760, H = 260, padL = 56, padR = 28, padT = 22, padB = 40;
-    const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
-    const xs = entries.map(e => Number(e[chartAxis] || 0));
-    const maxX = Math.max(isParams ? 300000 : 10, ...xs) * 1.15;
-    const ys = entries.map(e => Number(e.total_score || 0));
-    const maxY = Math.max(10, ...ys) * 1.15;
-
-    const sx = v => padL + (v / maxX) * plotW;
-    const sy = v => padT + plotH - (v / maxY) * plotH;
-
-    let grid = "";
-    for (let i = 0; i <= 4; i++) {
-      const gy = padT + (plotH * i) / 4;
-      const yVal = ((maxY * (4 - i)) / 4).toFixed(1);
-      grid += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="var(--la-border)" stroke-dasharray="3 3" />`;
-      grid += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" font-size="10" fill="var(--la-muted)">${yVal}</text>`;
-      const gx = padL + (plotW * i) / 4;
-      const xRaw = (maxX * i) / 4;
-      const xLabel = isParams ? Math.round(xRaw / 1000) + "K" : xRaw.toFixed(1) + "s";
-      grid += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${padT + plotH}" stroke="var(--la-border)" stroke-dasharray="3 3" />`;
-      grid += `<text x="${gx}" y="${padT + plotH + 16}" text-anchor="middle" font-size="10" fill="var(--la-muted)">${xLabel}</text>`;
-    }
-
-    const pts = entries.map(e => {
-      const cx = sx(Number(e[chartAxis] || 0));
-      const cy = sy(Number(e.total_score || 0));
-      const color = (e.category === "baseline") ? "#4f46e5" : "#0ea5e9";
-      const label = String(e.name || "").replace(" (Baseline)", "");
-      return `
-        <g>
-          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="${color}" fill-opacity="0.85" stroke="#ffffff" stroke-width="2" />
-          <text x="${(cx + 10).toFixed(1)}" y="${(cy + 4).toFixed(1)}" font-size="11" font-weight="600" fill="var(--la-text)">${label}</text>
-        </g>
-      `;
-    }).join("");
-
-    const xAxisTitle = isParams ? (lang === "zh" ? "参数量 (越少越好)" : "Parameters (lower is better)") : (lang === "zh" ? "CPU 耗时 (越快越好)" : "CPU Time (lower is better)");
-    const yAxisTitle = lang === "zh" ? "总分 / 100" : "Total Score / 100";
-
-    svg.innerHTML = `
-      ${grid}
-      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--la-muted)" />
-      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--la-muted)" />
-      <text x="${padL + plotW / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--la-muted)">${xAxisTitle}</text>
-      <text x="16" y="${padT + plotH / 2}" text-anchor="middle" font-size="11" fill="var(--la-muted)" transform="rotate(-90 16 ${padT + plotH / 2})">${yAxisTitle}</text>
-      ${pts}
-    `;
+  function renderAll() {
+    applyI18n();
+    renderStrip();
+    renderIndexChart();
+    renderScatter();
+    renderSlicesChart();
+    renderBudgetChart();
+    renderCpuChart();
+    renderTable();
+    renderCompare();
   }
 
   function applyData(data, state) {
     entries = Array.isArray(data && data.entries) ? data.entries : [];
     syncState = state;
     updatedAt = (data && data.updated_at) || "";
-    if (data && data.version) document.getElementById("la-ver-badge").textContent = "v" + data.version;
-    applyStaticI18n();
-    renderKPIs();
-    renderTable();
-    renderCompare();
-    renderChart();
+    if (data && data.version) document.getElementById("la-ver").textContent = "v" + data.version;
+    renderAll();
   }
 
   // Events
-  document.getElementById("la-lang-zh").addEventListener("click", () => { lang = "zh"; applyStaticI18n(); renderTable(); renderChart(); });
-  document.getElementById("la-lang-en").addEventListener("click", () => { lang = "en"; applyStaticI18n(); renderTable(); renderChart(); });
-  document.getElementById("la-theme-btn").addEventListener("click", () => {
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-  });
+  document.getElementById("btn-zh").addEventListener("click", () => { lang = "zh"; renderAll(); });
+  document.getElementById("btn-en").addEventListener("click", () => { lang = "en"; renderAll(); });
+  document.getElementById("c1-mode-abs").addEventListener("click", () => { c1Mode = "abs"; renderIndexChart(); });
+  document.getElementById("c1-mode-eff").addEventListener("click", () => { c1Mode = "eff"; renderIndexChart(); });
+  document.getElementById("c2-x-params").addEventListener("click", () => { c2Axis = "max_params_used"; renderScatter(); });
+  document.getElementById("c2-x-cpu").addEventListener("click", () => { c2Axis = "total_cpu_sec"; renderScatter(); });
+  document.getElementById("tab-dev").addEventListener("click", () => { cmdTab = "dev"; renderCmdTab(); });
+  document.getElementById("tab-agent").addEventListener("click", () => { cmdTab = "agent"; renderCmdTab(); });
   document.getElementById("la-search").addEventListener("input", renderTable);
   document.getElementById("la-sort").addEventListener("change", ev => {
     sortKey = ev.target.value;
     sortAsc = (sortKey === "max_params_used" || sortKey === "total_cpu_sec");
     renderTable();
   });
-  document.querySelectorAll(".la-chip[data-cat]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".la-chip[data-cat]").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      category = btn.getAttribute("data-cat");
-      renderTable();
-    });
-  });
-  document.querySelectorAll("table.la-table th[data-sort]").forEach(th => {
-    th.addEventListener("click", () => {
-      const k = th.getAttribute("data-sort");
-      if (sortKey === k) sortAsc = !sortAsc;
-      else { sortKey = k; sortAsc = (k === "max_params_used" || k === "total_cpu_sec" || k === "name"); }
-      if (document.querySelector(`#la-sort option[value="${k}"]`)) document.getElementById("la-sort").value = k;
-      renderTable();
-    });
-  });
-  document.getElementById("la-cmp-clear").addEventListener("click", () => { selectedNames.clear(); renderTable(); renderCompare(); });
-  document.getElementById("la-chart-params").addEventListener("click", () => { chartAxis = "max_params_used"; renderChart(); });
-  document.getElementById("la-chart-cpu").addEventListener("click", () => { chartAxis = "total_cpu_sec"; renderChart(); });
-  document.getElementById("la-tab-human").addEventListener("click", () => { subTab = "human"; renderSubmitTab(); });
-  document.getElementById("la-tab-agent").addEventListener("click", () => { subTab = "agent"; renderSubmitTab(); });
+  document.querySelectorAll(".la-fbtn[data-cat]").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".la-fbtn[data-cat]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    cat = btn.getAttribute("data-cat");
+    renderTable();
+  }));
+  document.querySelectorAll("table.la-tbl th[data-sort]").forEach(th => th.addEventListener("click", () => {
+    const k = th.getAttribute("data-sort");
+    if (sortKey === k) sortAsc = !sortAsc;
+    else { sortKey = k; sortAsc = (k === "max_params_used" || k === "total_cpu_sec" || k === "name"); }
+    if (document.querySelector(`#la-sort option[value="${k}"]`)) document.getElementById("la-sort").value = k;
+    renderTable();
+  }));
+  document.getElementById("la-cmp-clear").addEventListener("click", () => { selected.clear(); renderTable(); renderCompare(); });
 
-  // Initial load
-  if (FALLBACK_DATA && Array.isArray(FALLBACK_DATA.entries)) {
-    applyData(FALLBACK_DATA, "sync");
-  } else {
-    applyStaticI18n();
-  }
+  if (FALLBACK_DATA && Array.isArray(FALLBACK_DATA.entries)) applyData(FALLBACK_DATA, "sync");
+  else applyI18n();
 
   fetch(REMOTE_URL, { cache: "no-store" })
     .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(data => applyData(data, "live"))
-    .catch(() => {
-      syncState = "fallback";
-      applyStaticI18n();
-    });
+    .then(d => applyData(d, "live"))
+    .catch(() => { syncState = "fb"; applyI18n(); });
 })();
 </script>
