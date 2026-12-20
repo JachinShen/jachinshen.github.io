@@ -192,6 +192,7 @@ permalink: /leetarch/
     padding: 0.38rem 0.6rem;
     z-index: 9999;
     display: none;
+    white-space: pre-line;
     max-width: 280px;
   }
   .la-foot {
@@ -537,8 +538,8 @@ permalink: /leetarch/
     const isNarrow = containerW < 520;
     const W = isNarrow ? 360 : 760;
     const H = isNarrow ? 260 : 280;
-    const padL = isNarrow ? 44 : 60;
-    const padR = isNarrow ? 24 : 36;
+    const padL = isNarrow ? 60 : 62;
+    const padR = isNarrow ? 20 : 36;
     const padT = 22;
     const padB = isNarrow ? 40 : 44;
     const fsTick = isNarrow ? 11 : 10;
@@ -572,39 +573,51 @@ permalink: /leetarch/
     out += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + pH}" stroke="#3f3f46"/>`;
     out += `<line x1="${padL}" y1="${padT + pH}" x2="${W - padR}" y2="${padT + pH}" stroke="#3f3f46"/>`;
 
-    // Pareto frontier: minimize x, maximize y
-    const pts = valid.map(({ entry: e, rank }) => ({
-      x: e[xAxis],
-      y: e.total_score,
-      e,
-      rank
-    })).sort((a, b) => a.x - b.x || b.y - a.y);
+    // Pareto frontier: group identical (x, y) coordinates so tied models share status & tooltip
+    const groupMap = new Map();
+    valid.forEach(({ entry: e, rank }) => {
+      const x = e[xAxis], y = e.total_score;
+      const key = `${x}|${y}`;
+      if (!groupMap.has(key)) groupMap.set(key, { x, y, items: [] });
+      groupMap.get(key).items.push({ e, rank });
+    });
 
+    const groups = Array.from(groupMap.values()).sort((a, b) => a.x - b.x || b.y - a.y);
     const frontier = [];
     let bestY = -Infinity;
-    pts.forEach(p => { if (p.y > bestY) { frontier.push(p); bestY = p.y; } });
-    const frontierSet = new Set(frontier.map(p => p.e));
+    groups.forEach(g => {
+      if (g.y > bestY) {
+        g.isOpt = true;
+        frontier.push(g);
+        bestY = g.y;
+      } else {
+        g.isOpt = false;
+      }
+    });
 
     if (frontier.length > 1) {
-      const poly = frontier.map(p => `${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(" ");
+      const poly = frontier.map(g => `${sx(g.x).toFixed(1)},${sy(g.y).toFixed(1)}`).join(" ");
       out += `<polyline points="${poly}" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4 3"/>`;
     }
 
     // Collision-aware label placement (show labels for all points on desktop when <=10, otherwise Pareto only)
-    const showAllLabels = !isNarrow && pts.length <= 10;
+    const showAllLabels = !isNarrow && groups.length <= 10;
     const placedBoxes = [];
     const estWidth = str => str.length * (fsLbl * 0.62);
     const overlaps = (a, b) => !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 < b.y1 || a.y1 > b.y2);
 
-    pts.forEach(p => {
-      const cx = sx(p.x), cy = sy(p.y);
-      const isOpt = frontierSet.has(p.e);
+    groups.forEach(g => {
+      const cx = sx(g.x), cy = sy(g.y);
+      const isOpt = g.isOpt;
       const col = isOpt ? "#0f766e" : "#71717a";
-      const tipText = `${p.e.name} (#${p.rank}) · ${t("tip_score")}: ${fmtScore(p.y)} · ${t("tip_params")}: ${fmt(p.e.max_params_used)} · ${t("tip_cpu")}: ${fmtCpu(p.e.total_cpu_sec)}${isOpt ? " · " + t("tip_pareto") : ""}`;
+      const tipText = g.items.map(({ e, rank }) =>
+        `${e.name} (#${rank}) · ${t("tip_score")}: ${fmtScore(g.y)} · ${t("tip_params")}: ${fmt(e.max_params_used)} · ${t("tip_cpu")}: ${fmtCpu(e.total_cpu_sec)}${isOpt ? " · " + t("tip_pareto") : ""}`
+      ).join("\n");
       out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isOpt ? 6.5 : 5}" fill="${col}" fill-opacity="${isOpt ? 1 : 0.72}" stroke="#ffffff" stroke-width="1.6" data-tip="${tipText.replace(/"/g, '&quot;')}"/>`;
 
       if (!showAllLabels && !isOpt) return;
-      const lbl = p.e.name.replace(" (Baseline)", "");
+      const firstLbl = g.items[0].e.name.replace(" (Baseline)", "");
+      const lbl = g.items.length > 1 ? `${firstLbl} (+${g.items.length - 1})` : firstLbl;
       const tw = estWidth(lbl);
       const th = fsLbl + 4;
       const candidates = [
@@ -619,7 +632,6 @@ permalink: /leetarch/
         !placedBoxes.some(b => overlaps(b, c.box))
       );
       if (!chosen) {
-        // Fallback: clamp candidate inside plot vertically above/below
         const c = candidates[1];
         const clampedX = Math.min(Math.max(padL + 2, c.x), W - padR - tw - 2);
         const clampedY = Math.max(padT + th, Math.min(padT + pH - 4, cy + 16));
