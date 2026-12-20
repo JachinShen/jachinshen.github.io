@@ -357,8 +357,6 @@ permalink: /leetarch/
       lg_line: "帕累托前沿线",
       lg_opt: "帕累托最优（未被支配）",
       lg_dom: "被支配点（同分或更低分但开销更高）",
-      pareto_params_note: "为什么会有灰点？以当前基线为例，RoPE-Transformer 与 Dilated-Conv 得分同为 0.14，但前者参数量更少（197,856 vs. 230,912），因此在「参数量」视角下 Dilated-Conv 被支配、显示为灰色；切换到「CPU 总耗时」视角时情况会反转。",
-      pareto_cpu_note: "为什么会有灰点？以当前基线为例，Dilated-Conv 与 RoPE-Transformer 得分同为 0.14，但前者耗时更短（13.38s vs. 32.99s），因此在「CPU 总耗时」视角下 RoPE-Transformer 被支配、显示为灰色；切换到「最大参数量」视角时情况会反转。",
       th_model: "模型",
       th_score: "总分",
       th_params: "最大参数量",
@@ -417,8 +415,6 @@ python3 leetarch.py submit submissions/solution.py --fast`
       lg_line: "Pareto frontier",
       lg_opt: "Pareto-optimal (non-dominated)",
       lg_dom: "Dominated (same/lower score at higher cost)",
-      pareto_params_note: "Why are some points gray? Here RoPE-Transformer and Dilated-Conv both score 0.14, but RoPE-Transformer uses fewer parameters (197,856 vs. 230,912), so Dilated-Conv is dominated under the Params view. Switch to Total CPU and the dominance flips.",
-      pareto_cpu_note: "Why are some points gray? Here Dilated-Conv and RoPE-Transformer both score 0.14, but Dilated-Conv is faster (13.38s vs. 32.99s), so RoPE-Transformer is dominated under the Total CPU view. Switch to Max Params and the dominance flips.",
       th_model: "Model",
       th_score: "Score",
       th_params: "Max Params",
@@ -598,7 +594,6 @@ python3 leetarch.py submit submissions/solution.py --fast`
     const isP = xAxis === "max_params_used";
     document.getElementById("x-params").classList.toggle("active", isP);
     document.getElementById("x-cpu").classList.toggle("active", !isP);
-    document.getElementById("la-pareto-note").textContent = isP ? t("pareto_params_note") : t("pareto_cpu_note");
 
     const containerW = svg.parentElement.clientWidth || 720;
     const isNarrow = containerW < 520;
@@ -653,6 +648,28 @@ python3 leetarch.py submit submissions/solution.py --fast`
       if (g.y > bestY) { g.isOpt = true; frontier.push(g); bestY = g.y; }
       else g.isOpt = false;
     });
+
+    const domGroups = groups.filter(g => !g.isOpt);
+    const noteEl = document.getElementById("la-pareto-note");
+    if (domGroups.length > 0 && frontier.length > 0) {
+      const dg = domGroups[0];
+      const dominator = frontier.filter(f => f.x <= dg.x && f.y >= dg.y).slice(-1)[0];
+      if (dominator) {
+        const dName = dg.items[0].e.name.replace(" (Baseline)", "");
+        const fName = dominator.items[0].e.name.replace(" (Baseline)", "");
+        const dCost = isP ? fmt(dg.x) : fmtCpu(dg.x);
+        const fCost = isP ? fmt(dominator.x) : fmtCpu(dominator.x);
+        noteEl.textContent = lang === "zh"
+          ? `灰点说明：实线上的点在当前视角下没有被其他模型同时超越。例如 ${dName}（${fmtScore(dg.y)} 分，${dCost}）被 ${fName}（${fmtScore(dominator.y)} 分，${fCost}）支配，因此显示为灰色。`
+          : `Gray points are dominated: e.g. ${dName} (${fmtScore(dg.y)}, ${dCost}) is matched or beaten by ${fName} (${fmtScore(dominator.y)}, ${fCost}) on the current axis.`;
+      } else {
+        noteEl.textContent = "";
+      }
+    } else {
+      noteEl.textContent = lang === "zh"
+        ? "当前视角下所有模型均位于帕累托前沿上。"
+        : "All models are currently on the Pareto frontier under this axis.";
+    }
 
     // Clear solid stepped Pareto frontier curve extended to the right edge
     if (frontier.length > 0) {
