@@ -14,10 +14,8 @@ permalink: /leetarch/
     --ink: #111111;
     --ink-2: #3f3f46;
     --muted: #71717a;
-    --c1: #0f766e;
-    --c2: #1d4ed8;
-    --c3: #c2410c;
-    --c4: #44403c;
+    --opt: #0f766e;
+    --dom: #71717a;
     --ok: #15803d;
     --bad: #b91c1c;
     font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif;
@@ -31,7 +29,7 @@ permalink: /leetarch/
     font-variant-numeric: tabular-nums;
   }
 
-  /* 1. Header & Background */
+  /* 1. Header & Intro */
   .la-head {
     display: flex;
     flex-wrap: wrap;
@@ -71,7 +69,7 @@ permalink: /leetarch/
     border: none;
     background: transparent;
     color: var(--ink-2);
-    padding: 0.22rem 0.55rem;
+    padding: 0.22rem 0.58rem;
     font-size: 0.74rem;
     font-weight: 600;
     cursor: pointer;
@@ -80,31 +78,30 @@ permalink: /leetarch/
     background: var(--ink);
     color: var(--bg);
   }
-
   .la-intro {
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     color: var(--ink-2);
-    margin: 0 0 1.75rem;
-    max-width: 780px;
+    margin: 0 0 1.6rem;
+    max-width: 760px;
   }
 
-  /* Section heading */
+  /* Section header */
   .la-sec {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
     gap: 0.75rem;
-    margin: 1.8rem 0 0.65rem;
+    margin: 1.75rem 0 0.6rem;
   }
   .la-sec h2 {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: 0.96rem;
     font-weight: 700;
-    letter-spacing: 0.01em;
     color: var(--ink);
   }
   .la-sec-meta {
-    font-size: 0.74rem;
+    font-size: 0.76rem;
     color: var(--muted);
   }
 
@@ -113,6 +110,7 @@ permalink: /leetarch/
     overflow-x: auto;
     border-top: 1.5px solid var(--ink);
     border-bottom: 1.5px solid var(--ink);
+    position: relative;
   }
   table.la-tbl {
     width: 100%;
@@ -121,30 +119,45 @@ permalink: /leetarch/
     margin: 0;
   }
   table.la-tbl th, table.la-tbl td {
-    padding: 0.62rem 0.55rem;
+    padding: 0.6rem 0.55rem;
     border-bottom: 1px solid var(--rule);
     text-align: right;
     white-space: nowrap;
+    background: var(--bg);
   }
-  table.la-tbl th.l, table.la-tbl td.l { text-align: left; }
   table.la-tbl th {
+    background: var(--paper);
     font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     color: var(--muted);
-    background: var(--paper);
-    cursor: pointer;
+    cursor: default;
     user-select: none;
   }
-  table.la-tbl th.sorted { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  table.la-tbl th[data-sort] { cursor: pointer; }
+  table.la-tbl th[data-sort]:hover { color: var(--ink); }
+  table.la-tbl th.sorted { color: var(--ink); }
+  table.la-tbl th[data-prob] { text-decoration: underline dotted var(--rule-strong); text-underline-offset: 3px; }
+  table.la-tbl th.l, table.la-tbl td.l { text-align: left; }
+  table.la-tbl th.sticky-col, table.la-tbl td.sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    box-shadow: 1px 0 0 var(--rule);
+  }
   table.la-tbl tbody tr:last-child td { border-bottom: none; }
-  table.la-tbl tbody tr:hover { background: var(--surface); }
+  table.la-tbl tbody tr:hover td { background: var(--surface); }
   table.la-tbl a { color: var(--ink); font-weight: 700; text-decoration: none; }
-  table.la-tbl a:hover { color: var(--c1); text-decoration: underline; }
+  table.la-tbl a:hover { color: var(--opt); text-decoration: underline; }
   .la-ref { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 400; }
   .la-ac { color: var(--ok); font-weight: 700; font-size: 0.72rem; }
   .la-bad { color: var(--bad); font-weight: 700; font-size: 0.72rem; }
+  .la-tbl-note {
+    margin: 0.5rem 0 0;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
 
   /* 3. Pareto Chart */
   .la-box {
@@ -152,29 +165,34 @@ permalink: /leetarch/
     background: var(--paper);
     padding: 0.9rem 1rem 0.7rem;
   }
-  .la-box-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.55rem;
-  }
   .la-box-note {
-    font-size: 0.74rem;
+    font-size: 0.76rem;
     color: var(--muted);
+    margin: 0 0 0.55rem;
   }
+  .la-legend {
+    display: flex;
+    gap: 1.1rem;
+    font-size: 0.74rem;
+    color: var(--ink-2);
+    margin-top: 0.4rem;
+  }
+  .la-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .la-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
   .la-svg { width: 100%; height: auto; display: block; }
+  .la-svg circle { cursor: pointer; }
 
   .la-tip {
     position: fixed;
     pointer-events: none;
     background: #111111;
     color: #ffffff;
-    font-size: 0.72rem;
-    padding: 0.32rem 0.55rem;
+    font-size: 0.74rem;
+    line-height: 1.4;
+    padding: 0.38rem 0.6rem;
     z-index: 9999;
     display: none;
+    max-width: 280px;
   }
   .la-foot {
     margin-top: 1.4rem;
@@ -208,52 +226,60 @@ permalink: /leetarch/
   </header>
 
   <!-- 1. Background -->
-  <p class="la-intro" data-i18n="intro">
-    LeetArch 是面向无显卡 CPU 环境与 AI Coding Agent 的神经网络架构在线判题基准（Online Judge）。所有提交仅受一条 <strong>&le; 1,000,000 参数（&le; 4 MiB 权重）</strong>硬红线约束，在隔离无状态子进程与全 256 字节双射置换盲测（Full-S<sub>256</sub>）下完成 P01–P06 六道确定性可验证赛题，总分为六题等权算术平均（0–100）。
-  </p>
+  <p class="la-intro" data-i18n="intro"></p>
 
   <!-- 2. Leaderboard Table -->
   <div class="la-sec">
-    <h2 data-i18n="sec_lb">Leaderboard</h2>
-    <span class="la-sec-meta" id="la-sync"></span>
+    <h2 data-i18n="sec_lb"></h2>
+    <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+      <span class="la-sec-meta" id="la-ctx"></span>
+      <div class="la-seg" id="la-mode-seg" style="display:none;"></div>
+    </div>
   </div>
 
   <div class="la-table-wrap">
     <table class="la-tbl">
       <thead>
         <tr>
-          <th class="l" style="width:32px;">#</th>
-          <th class="l" data-sort="name" data-i18n="th_model">模型</th>
-          <th data-sort="total_score" class="sorted" data-i18n="th_score">总分</th>
-          <th data-sort="P01">P01</th><th data-sort="P02">P02</th><th data-sort="P03">P03</th>
-          <th data-sort="P04">P04</th><th data-sort="P05">P05</th><th data-sort="P06">P06</th>
-          <th data-sort="max_params_used" data-i18n="th_params">参数量</th>
-          <th data-sort="total_cpu_sec">CPU</th>
-          <th data-i18n="th_status">状态</th>
+          <th class="l" style="width:34px;">#</th>
+          <th class="l sticky-col" data-sort="name" data-i18n="th_model"></th>
+          <th data-sort="total_score" class="sorted" data-i18n="th_score"></th>
+          <th data-sort="P01" data-prob="P01">P01</th>
+          <th data-sort="P02" data-prob="P02">P02</th>
+          <th data-sort="P03" data-prob="P03">P03</th>
+          <th data-sort="P04" data-prob="P04">P04</th>
+          <th data-sort="P05" data-prob="P05">P05</th>
+          <th data-sort="P06" data-prob="P06">P06</th>
+          <th data-sort="max_params_used" data-i18n="th_params"></th>
+          <th data-sort="total_cpu_sec" data-i18n="th_cpu"></th>
+          <th data-i18n="th_status"></th>
         </tr>
       </thead>
       <tbody id="la-tbody"></tbody>
     </table>
   </div>
+  <p class="la-tbl-note" data-i18n="tbl_note"></p>
 
-  <!-- 3. Pareto Frontier Visualization -->
+  <!-- 3. Pareto Frontier -->
   <div class="la-sec">
-    <h2 data-i18n="sec_pareto">帕累托最优前沿</h2>
+    <h2 data-i18n="sec_pareto"></h2>
     <div class="la-seg">
-      <button id="x-params" class="active" data-i18n="xp">参数量</button>
-      <button id="x-cpu" data-i18n="xc">CPU 耗时</button>
+      <button id="x-params" class="active" data-i18n="xp"></button>
+      <button id="x-cpu" data-i18n="xc"></button>
     </div>
   </div>
 
   <div class="la-box">
-    <div class="la-box-head">
-      <span class="la-box-note" data-i18n="pareto_note">虚线连接帕累托最优架构（更低资源开销下取得更高综合得分），越靠左上越优。</span>
+    <p class="la-box-note" data-i18n="pareto_note"></p>
+    <svg id="svg-pareto" class="la-svg"></svg>
+    <div class="la-legend">
+      <span><i class="la-dot" style="background:var(--opt);"></i><span data-i18n="lg_opt"></span></span>
+      <span><i class="la-dot" style="background:var(--dom);"></i><span data-i18n="lg_dom"></span></span>
     </div>
-    <svg id="svg-pareto" class="la-svg" viewBox="0 0 760 280"></svg>
   </div>
 
   <footer class="la-foot">
-    <div><span data-i18n="submit_hint">提交：</span><code class="la-mono">python3 leetarch.py audit submissions/solution.py</code></div>
+    <div><span data-i18n="submit_hint"></span><code class="la-mono">python3 leetarch.py audit submissions/solution.py</code></div>
     <div id="la-updated"></div>
   </footer>
 </div>
@@ -265,92 +291,238 @@ permalink: /leetarch/
   const REMOTE_URL = "https://raw.githubusercontent.com/JachinShen/LeetArch/main/leaderboard/leaderboard.json";
   const FALLBACK = {{ site.data.leetarch_leaderboard | jsonify }};
   const PROBLEMS = ["P01", "P02", "P03", "P04", "P05", "P06"];
-  const COLORS = ["#0f766e", "#1d4ed8", "#c2410c", "#44403c"];
-  const CLASSIC = {
-    "RoPE-Transformer (Baseline)": "Llama / GPT-NeoX",
-    "MinGRU (Baseline)": "MinGRU / Mamba-RWKV",
-    "Dilated-Conv (Baseline)": "WaveNet / ByteNet"
+
+  const PROB_DESC = {
+    zh: {
+      P01: "P01 · 进位加法",
+      P02: "P02 · 算术表达式与括号优先级",
+      P03: "P03 · 键值记忆与账本覆写",
+      P04: "P04 · 结构化 JSON 生成",
+      P05: "P05 · 闭环工具调用",
+      P06: "P06 · 临时规则学习与内化"
+    },
+    en: {
+      P01: "P01 · Carry Addition",
+      P02: "P02 · Precedence Math",
+      P03: "P03 · Key-Value Ledger",
+      P04: "P04 · Schema JSON",
+      P05: "P05 · Closed-Loop Tool",
+      P06: "P06 · Fast Rule Distillation"
+    }
   };
 
   const I18N = {
     zh: {
       wp: "白皮书",
-      intro: "LeetArch 是面向无显卡 CPU 环境与 AI Coding Agent 的神经网络架构在线判题基准（Online Judge）。所有提交仅受一条 ≤ 1,000,000 参数（≤ 4 MiB 权重）硬红线约束，在隔离无状态子进程与全 256 字节双射置换盲测（Full-S₂₅₆）下完成 P01–P06 六道确定性可验证赛题，总分为六题等权算术平均（0–100）。",
-      sec_lb: "Leaderboard",
+      intro: "LeetArch 是一个在 CPU 上评测小型神经网络架构的在线判题平台。参赛者需要在 100 万参数和 4 MiB 权重限制内，完成算术、记忆、结构化输出、工具调用和规则学习等六项任务。六题等权计分，满分 100 分。",
+      sec_lb: "排行榜",
       sec_pareto: "帕累托最优前沿",
-      xp: "参数量",
-      xc: "CPU 耗时",
-      pareto_note: "虚线连接帕累托最优架构（更低资源开销下取得更高综合得分），越靠左上越优。",
+      xp: "最大参数量",
+      xc: "CPU 总耗时",
+      pareto_note: "虚线连接帕累托最优模型：对于这些模型，没有其他模型能在资源开销和得分两项上都不差，且至少一项更好。",
+      lg_opt: "帕累托最优",
+      lg_dom: "被支配",
       th_model: "模型",
       th_score: "总分",
-      th_params: "参数量",
+      th_params: "最大参数量",
+      th_cpu: "CPU 总耗时 (s)",
       th_status: "状态",
+      tbl_note: "说明：AC 表示评测正常完成，不代表答题正确。官方排名按总分降序、最大参数量升序、CPU 总耗时升序依次确定，切换表头排序不会改变官方名次。点击 P01–P06 表头可查看题名。",
       submit_hint: "本地校验后提 PR：",
-      live: "实时同步",
-      local: "本地快照",
-      upd: "更新：",
-      axis_p: "参数量（越少越好）",
-      axis_c: "CPU 耗时 / 秒（越快越好）",
-      axis_y: "综合得分 / 100"
+      mode_fast: "Fast 模式",
+      mode_std: "Standard 模式",
+      models_suffix: " 个模型",
+      remote_src: "远程数据",
+      local_src: "本地快照",
+      axis_p: "最大参数量（越少越好）",
+      axis_c: "CPU 总耗时 / 秒（越快越好）",
+      axis_y: "总分 / 100",
+      tip_score: "总分",
+      tip_params: "最大参数量",
+      tip_cpu: "CPU 总耗时",
+      tip_pareto: "帕累托最优",
+      tip_rank: "官方名次",
+      cat_baseline: "基线",
+      cat_community: "社区",
+      empty: "当前模式下暂无评测记录。"
     },
     en: {
       wp: "Whitepaper",
-      intro: "LeetArch is an online judge benchmark for neural architecture design on CPU-only environments and autonomous AI Coding Agents. Every submission faces a single hard cap of ≤ 1,000,000 parameters (≤ 4 MiB weights), evaluated inside an isolated stateless subprocess under a Full-S₂₅₆ bijective byte cipher across six deterministic problems (P01–P06), scored by equal-weight average (0–100).",
+      intro: "LeetArch is an online judge for small neural network architectures running on CPUs. Submissions are limited to 1 million parameters and 4 MiB of weights. Six tasks cover arithmetic, memory, structured output, tool use, and rule learning. The overall score is the average of all six task scores, out of 100.",
       sec_lb: "Leaderboard",
       sec_pareto: "Pareto Frontier",
-      xp: "Params",
-      xc: "CPU Time",
-      pareto_note: "Dashed line marks the Pareto-optimal frontier (higher score at lower resource cost). Top-left is better.",
+      xp: "Max Params",
+      xc: "Total CPU",
+      pareto_note: "The dashed line connects models for which no other model matches or improves both resource cost and score while improving at least one.",
+      lg_opt: "Pareto-optimal",
+      lg_dom: "Dominated",
       th_model: "Model",
       th_score: "Score",
-      th_params: "Params",
+      th_params: "Max Params",
+      th_cpu: "Total CPU (s)",
       th_status: "Status",
+      tbl_note: "Note: AC means evaluation completed without runtime/limit errors, not accuracy. Official rank breaks ties by lower max params, then lower total CPU time, and remains fixed when sorting by other columns.",
       submit_hint: "Verify & open a PR: ",
-      live: "Live",
-      local: "Snapshot",
-      upd: "Updated: ",
-      axis_p: "Parameters (lower is better)",
-      axis_c: "CPU Time / s (lower is better)",
-      axis_y: "Total Score / 100"
+      mode_fast: "Fast mode",
+      mode_std: "Standard mode",
+      models_suffix: " models",
+      remote_src: "Remote data",
+      local_src: "Local snapshot",
+      axis_p: "Max parameters (lower is better)",
+      axis_c: "Total CPU time / s (lower is better)",
+      axis_y: "Total Score / 100",
+      tip_score: "Score",
+      tip_params: "Max Params",
+      tip_cpu: "Total CPU",
+      tip_pareto: "Pareto-optimal",
+      tip_rank: "Official rank",
+      cat_baseline: "Baseline",
+      cat_community: "Community",
+      empty: "No entries for this evaluation mode."
     }
   };
 
   let lang = "zh", xAxis = "max_params_used", sortKey = "total_score", sortAsc = false;
-  let entries = [], sync = "local", updatedAt = "";
+  let allEntries = [], activeMode = null, sync = "local", updatedAt = "";
+  let tipPinned = false;
   const tip = document.getElementById("la-tip");
-  const short = n => String(n || "").replace(" (Baseline)", "");
-  const fmt = n => typeof n === "number" ? n.toLocaleString("en-US") : "-";
   const t = k => I18N[lang][k];
+  const fmt = n => typeof n === "number" && Number.isFinite(n) ? n.toLocaleString("en-US") : "—";
+  const fmtScore = n => typeof n === "number" && Number.isFinite(n) ? n.toFixed(2) : "—";
+  const fmtCpu = n => typeof n === "number" && Number.isFinite(n) ? n.toFixed(2) + "s" : "—";
+  const fmtTime = iso => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return iso;
+    const p = v => String(v).padStart(2, "0");
+    return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())} UTC`;
+  };
 
-  function getV(e, k) {
-    if (PROBLEMS.includes(k)) return Number((e.problem_scores && e.problem_scores[k]) || 0);
-    return k === "name" ? String(e.name || "") : Number(e[k] || 0);
+  function showTip(ev, text) {
+    tip.textContent = text;
+    tip.style.display = "block";
+    const pad = 12;
+    const rect = tip.getBoundingClientRect();
+    let x = ev.clientX + pad;
+    let y = ev.clientY + pad;
+    if (x + rect.width > window.innerWidth - 8) x = Math.max(8, ev.clientX - rect.width - pad);
+    if (y + rect.height > window.innerHeight - 8) y = Math.max(8, ev.clientY - rect.height - pad);
+    tip.style.left = x + "px";
+    tip.style.top = y + "px";
+  }
+
+  function hideTip() {
+    if (!tipPinned) tip.style.display = "none";
+  }
+
+  document.addEventListener("click", ev => {
+    if (!ev.target.closest("circle[data-tip]") && !ev.target.closest("th[data-prob]")) {
+      tipPinned = false;
+      tip.style.display = "none";
+    }
+  });
+
+  function modeLabel(m) {
+    if (m === "submit-fast" || m === "fast") return t("mode_fast");
+    if (m === "submit" || m === "standard") return t("mode_std");
+    return m || "";
+  }
+
+  function getActiveEntries() {
+    const filtered = activeMode ? allEntries.filter(e => (e.mode || "submit") === activeMode) : allEntries.slice();
+    // Pre-compute official rank by (total_score desc, max_params_used asc, total_cpu_sec asc)
+    const acSorted = filtered.filter(e => e.status === "AC").slice().sort((a, b) => {
+      const sd = Number(b.total_score ?? -1) - Number(a.total_score ?? -1);
+      if (sd !== 0) return sd;
+      const pd = Number(a.max_params_used ?? Infinity) - Number(b.max_params_used ?? Infinity);
+      if (pd !== 0) return pd;
+      return Number(a.total_cpu_sec ?? Infinity) - Number(b.total_cpu_sec ?? Infinity);
+    });
+    const rankMap = new Map();
+    acSorted.forEach((e, idx) => rankMap.set(e, idx + 1));
+    return filtered.map(e => ({ entry: e, rank: rankMap.get(e) ?? null }));
+  }
+
+  function getVal(e, k) {
+    if (PROBLEMS.includes(k)) {
+      const v = e.problem_scores && e.problem_scores[k];
+      return typeof v === "number" && Number.isFinite(v) ? v : null;
+    }
+    if (k === "name") return String(e.name || "");
+    const v = e[k];
+    return typeof v === "number" && Number.isFinite(v) ? v : null;
+  }
+
+  function renderModeControls() {
+    const modes = Array.from(new Set(allEntries.map(e => e.mode || "submit")));
+    if (!activeMode || !modes.includes(activeMode)) activeMode = modes[0] || null;
+    const seg = document.getElementById("la-mode-seg");
+    if (modes.length > 1) {
+      seg.style.display = "inline-flex";
+      seg.innerHTML = modes.map(m => `<button data-mode="${m}" class="${m === activeMode ? 'active' : ''}">${modeLabel(m)}</button>`).join("");
+      seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+        activeMode = b.getAttribute("data-mode");
+        renderAll();
+      }));
+    } else {
+      seg.style.display = "none";
+    }
+    const count = getActiveEntries().length;
+    const ctx = [activeMode ? modeLabel(activeMode) : "", count + t("models_suffix")].filter(Boolean).join(" · ");
+    document.getElementById("la-ctx").textContent = ctx;
   }
 
   function renderTable() {
-    const rows = entries.slice().sort((a, b) => {
-      const av = getV(a, sortKey), bv = getV(b, sortKey);
+    const wrapped = getActiveEntries();
+    wrapped.sort((wa, wb) => {
+      const av = getVal(wa.entry, sortKey);
+      const bv = getVal(wb.entry, sortKey);
       if (sortKey === "name") return sortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
+      if (av === null && bv === null) return 0;
+      if (av === null) return 1;
+      if (bv === null) return -1;
       if (av !== bv) return sortAsc ? av - bv : bv - av;
-      if (a.total_score !== b.total_score) return b.total_score - a.total_score;
-      return a.max_params_used - b.max_params_used;
+      // Tie-break stably by official rank
+      return (wa.rank ?? 1e9) - (wb.rank ?? 1e9);
     });
-    document.querySelectorAll("table.la-tbl th[data-sort]").forEach(th =>
-      th.classList.toggle("sorted", th.getAttribute("data-sort") === sortKey)
-    );
-    document.getElementById("la-tbody").innerHTML = rows.map((e, i) => {
-      const nm = e.url ? `<a href="${e.url}" target="_blank" rel="noopener">${short(e.name)}</a>` : `<strong>${short(e.name)}</strong>`;
-      const ref = CLASSIC[e.name] || e.author || "";
-      const cells = PROBLEMS.map(p => `<td class="la-mono">${Number((e.problem_scores && e.problem_scores[p]) || 0).toFixed(2)}</td>`).join("");
-      const st = e.status === "AC" ? "la-ac" : "la-bad";
+
+    document.querySelectorAll("table.la-tbl th[data-sort]").forEach(th => {
+      const k = th.getAttribute("data-sort");
+      const base = th.hasAttribute("data-i18n") ? t(th.getAttribute("data-i18n")) : k;
+      const isSorted = k === sortKey;
+      th.classList.toggle("sorted", isSorted);
+      th.textContent = isSorted ? `${base} ${sortAsc ? "↑" : "↓"}` : base;
+    });
+
+    document.querySelectorAll("table.la-tbl th[data-prob]").forEach(th => {
+      th.setAttribute("title", PROB_DESC[lang][th.getAttribute("data-prob")]);
+    });
+
+    const tbody = document.getElementById("la-tbody");
+    if (!wrapped.length) {
+      tbody.innerHTML = `<tr><td colspan="12" class="l" style="color:var(--muted);">${t("empty")}</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = wrapped.map(({ entry: e, rank }) => {
+      const nameStr = e.name || "—";
+      const nm = e.url ? `<a href="${e.url}" target="_blank" rel="noopener">${nameStr}</a>` : `<strong>${nameStr}</strong>`;
+      const catLabel = e.category === "baseline" ? t("cat_baseline") : t("cat_community");
+      const sub = [e.author || "—", catLabel].join(" · ");
+      const cells = PROBLEMS.map(p => {
+        const v = e.problem_scores && e.problem_scores[p];
+        return `<td class="la-mono">${fmtScore(v)}</td>`;
+      }).join("");
+      const statusText = e.status || "—";
+      const stCls = statusText === "AC" ? "la-ac" : "la-bad";
       return `<tr>
-        <td class="l la-mono">${i + 1}</td>
-        <td class="l">${nm}${ref ? `<span class="la-ref">${ref}</span>` : ""}</td>
-        <td class="la-mono"><strong>${Number(e.total_score || 0).toFixed(2)}</strong></td>
+        <td class="l la-mono">${rank !== null ? rank : "—"}</td>
+        <td class="l sticky-col">${nm}<span class="la-ref">${sub}</span></td>
+        <td class="la-mono"><strong>${fmtScore(e.total_score)}</strong></td>
         ${cells}
         <td class="la-mono">${fmt(e.max_params_used)}</td>
-        <td class="la-mono">${Number(e.total_cpu_sec || 0).toFixed(2)}s</td>
-        <td><span class="${st}">${e.status || "AC"}</span></td>
+        <td class="la-mono">${fmtCpu(e.total_cpu_sec)}</td>
+        <td><span class="${stCls}">${statusText}</span></td>
       </tr>`;
     }).join("");
   }
@@ -361,63 +533,114 @@ permalink: /leetarch/
     document.getElementById("x-params").classList.toggle("active", isP);
     document.getElementById("x-cpu").classList.toggle("active", !isP);
 
-    const W = 760, H = 280, padL = 62, padR = 36, padT = 22, padB = 42;
-    const pW = W - padL - padR, pH = H - padT - padB;
-    const maxX = Math.max(isP ? 280000 : 40, ...entries.map(e => Number(e[xAxis] || 0))) * 1.15;
-    const maxY = Math.max(0.5, ...entries.map(e => Number(e.total_score || 0))) * 1.3;
+    const containerW = svg.parentElement.clientWidth || 720;
+    const isNarrow = containerW < 520;
+    const W = isNarrow ? 360 : 760;
+    const H = isNarrow ? 260 : 280;
+    const padL = isNarrow ? 44 : 60;
+    const padR = isNarrow ? 24 : 36;
+    const padT = 22;
+    const padB = isNarrow ? 40 : 44;
+    const fsTick = isNarrow ? 11 : 10;
+    const fsAxis = isNarrow ? 11.5 : 11;
+    const fsLbl = isNarrow ? 11 : 11;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+    const valid = getActiveEntries().filter(({ entry: e }) =>
+      e.status === "AC" &&
+      typeof e[xAxis] === "number" && Number.isFinite(e[xAxis]) &&
+      typeof e.total_score === "number" && Number.isFinite(e.total_score)
+    );
+
+    const pW = W - padL - padR;
+    const pH = H - padT - padB;
+    const maxX = Math.max(isP ? 280000 : 40, ...valid.map(w => w.entry[xAxis])) * 1.16;
+    const maxY = Math.max(0.25, ...valid.map(w => w.entry.total_score)) * 1.32;
     const sx = v => padL + (v / maxX) * pW;
     const sy = v => padT + pH - (v / maxY) * pH;
 
     let out = "";
-    // Subtle ideal quadrant shading (top-left)
-    out += `<rect x="${padL}" y="${padT}" width="${pW * 0.4}" height="${pH * 0.4}" fill="#0f766e" fill-opacity="0.04"/>`;
-
     for (let g = 0; g <= 4; g++) {
       const gy = padT + (pH * g) / 4;
       const gx = padL + (pW * g) / 4;
       out += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#e4e4e7"/>`;
-      out += `<text x="${padL - 8}" y="${gy + 3.5}" text-anchor="end" font-size="10" fill="#71717a" font-family="monospace">${((maxY * (4 - g)) / 4).toFixed(2)}</text>`;
+      out += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" font-size="${fsTick}" fill="#71717a" font-family="monospace">${((maxY * (4 - g)) / 4).toFixed(2)}</text>`;
       out += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${padT + pH}" stroke="#e4e4e7"/>`;
       const xl = isP ? Math.round((maxX * g) / 4000) + "K" : ((maxX * g) / 4).toFixed(0) + "s";
-      out += `<text x="${gx}" y="${padT + pH + 17}" text-anchor="middle" font-size="10" fill="#71717a" font-family="monospace">${xl}</text>`;
+      out += `<text x="${gx}" y="${padT + pH + 17}" text-anchor="middle" font-size="${fsTick}" fill="#71717a" font-family="monospace">${xl}</text>`;
     }
     out += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + pH}" stroke="#3f3f46"/>`;
     out += `<line x1="${padL}" y1="${padT + pH}" x2="${W - padR}" y2="${padT + pH}" stroke="#3f3f46"/>`;
 
-    // Compute Pareto frontier: sort by x asc, y desc; keep strictly increasing y
-    const pts = entries.map((e, i) => ({ x: Number(e[xAxis] || 0), y: Number(e.total_score || 0), e, i }))
-      .sort((a, b) => a.x - b.x || b.y - a.y);
+    // Pareto frontier: minimize x, maximize y
+    const pts = valid.map(({ entry: e, rank }) => ({
+      x: e[xAxis],
+      y: e.total_score,
+      e,
+      rank
+    })).sort((a, b) => a.x - b.x || b.y - a.y);
+
     const frontier = [];
-    let bestY = -1;
+    let bestY = -Infinity;
     pts.forEach(p => { if (p.y > bestY) { frontier.push(p); bestY = p.y; } });
-    const frontierSet = new Set(frontier.map(p => p.e.name));
+    const frontierSet = new Set(frontier.map(p => p.e));
 
     if (frontier.length > 1) {
       const poly = frontier.map(p => `${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(" ");
-      out += `<polyline points="${poly}" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+      out += `<polyline points="${poly}" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4 3"/>`;
     }
+
+    // Collision-aware label placement (show labels for all points on desktop when <=10, otherwise Pareto only)
+    const showAllLabels = !isNarrow && pts.length <= 10;
+    const placedBoxes = [];
+    const estWidth = str => str.length * (fsLbl * 0.62);
+    const overlaps = (a, b) => !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 < b.y1 || a.y1 > b.y2);
 
     pts.forEach(p => {
       const cx = sx(p.x), cy = sy(p.y);
-      const isOpt = frontierSet.has(p.e.name);
-      const col = COLORS[p.i % COLORS.length];
-      const ht = `${p.e.name} · ${p.y.toFixed(2)} pts · ${fmt(p.e.max_params_used)} params · ${Number(p.e.total_cpu_sec).toFixed(2)}s${isOpt ? " (Pareto)" : ""}`;
-      out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isOpt ? 7 : 5.5}" fill="${col}" fill-opacity="${isOpt ? 1 : 0.65}" stroke="#ffffff" stroke-width="1.8" data-tip="${ht}"/>`;
-      out += `<text x="${(cx + 10).toFixed(1)}" y="${(cy - 8).toFixed(1)}" font-size="11" font-weight="${isOpt ? 700 : 500}" fill="#111111">${short(p.e.name)}</text>`;
+      const isOpt = frontierSet.has(p.e);
+      const col = isOpt ? "#0f766e" : "#71717a";
+      const tipText = `${p.e.name} (#${p.rank}) · ${t("tip_score")}: ${fmtScore(p.y)} · ${t("tip_params")}: ${fmt(p.e.max_params_used)} · ${t("tip_cpu")}: ${fmtCpu(p.e.total_cpu_sec)}${isOpt ? " · " + t("tip_pareto") : ""}`;
+      out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isOpt ? 6.5 : 5}" fill="${col}" fill-opacity="${isOpt ? 1 : 0.72}" stroke="#ffffff" stroke-width="1.6" data-tip="${tipText.replace(/"/g, '&quot;')}"/>`;
+
+      if (!showAllLabels && !isOpt) return;
+      const lbl = p.e.name.replace(" (Baseline)", "");
+      const tw = estWidth(lbl);
+      const th = fsLbl + 4;
+      const candidates = [
+        { x: cx - tw - 10, y: cy - 9, anchor: "start", box: { x1: cx - tw - 12, x2: cx - 8, y1: cy - 9 - th, y2: cy - 5 } },
+        { x: cx + 10, y: cy - 9, anchor: "start", box: { x1: cx + 8, x2: cx + tw + 12, y1: cy - 9 - th, y2: cy - 5 } },
+        { x: cx + 10, y: cy + 16, anchor: "start", box: { x1: cx + 8, x2: cx + tw + 12, y1: cy + 4, y2: cy + 18 } },
+        { x: cx - tw - 10, y: cy + 16, anchor: "start", box: { x1: cx - tw - 12, x2: cx - 8, y1: cy + 4, y2: cy + 18 } }
+      ];
+      let chosen = candidates.find(c =>
+        c.box.x1 >= padL && c.box.x2 <= W - padR &&
+        c.box.y1 >= padT - 4 && c.box.y2 <= padT + pH &&
+        !placedBoxes.some(b => overlaps(b, c.box))
+      );
+      if (!chosen) {
+        // Fallback: clamp candidate inside plot vertically above/below
+        const c = candidates[1];
+        const clampedX = Math.min(Math.max(padL + 2, c.x), W - padR - tw - 2);
+        const clampedY = Math.max(padT + th, Math.min(padT + pH - 4, cy + 16));
+        chosen = { x: clampedX, y: clampedY, box: { x1: clampedX, x2: clampedX + tw, y1: clampedY - th, y2: clampedY + 2 } };
+      }
+      placedBoxes.push(chosen.box);
+      out += `<text x="${chosen.x.toFixed(1)}" y="${chosen.y.toFixed(1)}" font-size="${fsLbl}" font-weight="${isOpt ? 700 : 500}" fill="#111111">${lbl}</text>`;
     });
 
-    out += `<text x="${padL + pW / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#52525b">${isP ? t("axis_p") : t("axis_c")}</text>`;
-    out += `<text x="16" y="${padT + pH / 2}" text-anchor="middle" font-size="11" fill="#52525b" transform="rotate(-90 16 ${padT + pH / 2})">${t("axis_y")}</text>`;
+    out += `<text x="${padL + pW / 2}" y="${H - 6}" text-anchor="middle" font-size="${fsAxis}" fill="#52525b">${isP ? t("axis_p") : t("axis_c")}</text>`;
+    out += `<text x="15" y="${padT + pH / 2}" text-anchor="middle" font-size="${fsAxis}" fill="#52525b" transform="rotate(-90 15 ${padT + pH / 2})">${t("axis_y")}</text>`;
 
     svg.innerHTML = out;
-    svg.querySelectorAll("[data-tip]").forEach(node => {
-      node.addEventListener("mousemove", ev => {
-        tip.textContent = node.getAttribute("data-tip");
-        tip.style.display = "block";
-        tip.style.left = (ev.clientX + 10) + "px";
-        tip.style.top = (ev.clientY + 10) + "px";
+    svg.querySelectorAll("circle[data-tip]").forEach(node => {
+      node.addEventListener("mousemove", ev => showTip(ev, node.getAttribute("data-tip")));
+      node.addEventListener("mouseleave", hideTip);
+      node.addEventListener("click", ev => {
+        ev.stopPropagation();
+        tipPinned = true;
+        showTip(ev, node.getAttribute("data-tip"));
       });
-      node.addEventListener("mouseleave", () => { tip.style.display = "none"; });
     });
   }
 
@@ -428,14 +651,16 @@ permalink: /leetarch/
     });
     document.getElementById("btn-zh").classList.toggle("active", lang === "zh");
     document.getElementById("btn-en").classList.toggle("active", lang === "en");
-    document.getElementById("la-sync").textContent = t(sync);
-    if (updatedAt) document.getElementById("la-updated").textContent = t("upd") + updatedAt;
+    renderModeControls();
     renderTable();
     renderPareto();
+    const parts = [sync === "remote" ? t("remote_src") : t("local_src")];
+    if (updatedAt) parts.push(fmtTime(updatedAt));
+    document.getElementById("la-updated").textContent = parts.join(" · ");
   }
 
   function apply(data, s) {
-    entries = Array.isArray(data && data.entries) ? data.entries : [];
+    allEntries = Array.isArray(data && data.entries) ? data.entries : [];
     sync = s;
     updatedAt = (data && data.updated_at) || "";
     if (data && data.version) document.getElementById("la-ver").textContent = "v" + data.version;
@@ -452,13 +677,19 @@ permalink: /leetarch/
     else { sortKey = k; sortAsc = (k === "max_params_used" || k === "total_cpu_sec" || k === "name"); }
     renderTable();
   }));
+  document.querySelectorAll("table.la-tbl th[data-prob]").forEach(th => th.addEventListener("click", ev => {
+    ev.stopPropagation();
+    tipPinned = true;
+    showTip(ev, PROB_DESC[lang][th.getAttribute("data-prob")]);
+  }));
+  window.addEventListener("resize", renderPareto);
 
   if (FALLBACK && Array.isArray(FALLBACK.entries)) apply(FALLBACK, "local");
   else renderAll();
 
   fetch(REMOTE_URL, { cache: "no-store" })
     .then(r => { if (!r.ok) throw new Error(); return r.json(); })
-    .then(d => apply(d, "live"))
+    .then(d => apply(d, "remote"))
     .catch(() => {});
 })();
 </script>
