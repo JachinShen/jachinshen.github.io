@@ -5,6 +5,7 @@ _drafts
 Gemfile.lock
 _asset_bundler_cache
 .bundle
+.vendor/
 .DS_Store
 .jekyll-metadata
 *.gem
