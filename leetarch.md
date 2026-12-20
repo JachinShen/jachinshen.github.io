@@ -6,22 +6,18 @@ permalink: /leetarch/
 
 <style>
   .la {
-    --bg: #ffffff;
-    --paper: #fafaf9;
-    --surface: #f4f4f5;
-    --rule: #e4e4e7;
-    --rule-strong: #a1a1aa;
-    --ink: #111111;
-    --ink-2: #3f3f46;
-    --muted: #71717a;
-    --opt: #0f766e;
-    --dom: #71717a;
-    --ok: #15803d;
-    --bad: #b91c1c;
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif;
-    color: var(--ink);
-    line-height: 1.6;
-    margin: 0.5rem 0 2.5rem;
+    --la-border: rgba(0, 0, 0, 0.12);
+    --la-border-strong: rgba(0, 0, 0, 0.28);
+    --la-subtle-bg: rgba(0, 0, 0, 0.025);
+    --la-hover-bg: rgba(0, 0, 0, 0.04);
+    --la-muted: #666;
+    --la-opt: #0f766e;
+    --la-dom: #8a8f98;
+    --la-ok: #1a7f37;
+    --la-bad: #cf222e;
+    color: inherit;
+    font-family: inherit;
+    line-height: 1.65;
   }
   .la * { box-sizing: border-box; }
   .la-mono {
@@ -29,211 +25,238 @@ permalink: /leetarch/
     font-variant-numeric: tabular-nums;
   }
 
-  /* 1. Header & Intro */
-  .la-head {
+  /* Compact top bar: links + lang toggle (blends into theme below Jekyll's H1) */
+  .la-topbar {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-end;
-    gap: 1rem;
-    border-top: 2px solid var(--ink);
-    border-bottom: 1px solid var(--rule);
-    padding: 1rem 0 0.85rem;
-    margin-bottom: 1rem;
-  }
-  .la-title {
-    margin: 0;
-    font-family: Georgia, "Times New Roman", "Songti SC", serif;
-    font-size: 1.65rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-  }
-  .la-head-right {
-    display: flex;
     align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--la-border);
+    font-size: 0.88em;
+  }
+  .la-topbar-links {
+    display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
-    font-size: 0.8rem;
   }
-  .la-head-right a {
-    color: var(--ink-2);
+  .la-topbar-links a {
+    color: inherit;
     text-decoration: none;
-    border-bottom: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--la-border-strong);
   }
-  .la-head-right a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+  .la-topbar-links a:hover {
+    color: var(--la-opt);
+    border-bottom-color: var(--la-opt);
+  }
   .la-seg {
     display: inline-flex;
-    border: 1px solid var(--rule-strong);
+    border: 1px solid var(--la-border-strong);
+    border-radius: 3px;
+    overflow: hidden;
   }
   .la-seg button {
     border: none;
     background: transparent;
-    color: var(--ink-2);
-    padding: 0.22rem 0.58rem;
-    font-size: 0.74rem;
-    font-weight: 600;
+    color: inherit;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.8em;
     cursor: pointer;
   }
   .la-seg button.active {
-    background: var(--ink);
-    color: var(--bg);
-  }
-  .la-intro {
-    font-size: 0.94rem;
-    color: var(--ink-2);
-    margin: 0 0 1.6rem;
-    max-width: 760px;
+    background: #222;
+    color: #fff;
   }
 
-  /* Section header */
-  .la-sec {
+  /* Sections */
+  .la h2 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.25em;
+    font-weight: 700;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--la-border);
+  }
+  .la h2.la-first { margin-top: 0; }
+  .la p {
+    margin: 0 0 0.85rem;
+    font-size: 0.95em;
+  }
+  .la-sec-row {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
     gap: 0.75rem;
-    margin: 1.75rem 0 0.6rem;
+    margin: 2rem 0 0.75rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--la-border);
   }
-  .la-sec h2 {
+  .la-sec-row h2 {
     margin: 0;
-    font-size: 0.96rem;
-    font-weight: 700;
-    color: var(--ink);
+    padding: 0;
+    border: none;
   }
-  .la-sec-meta {
-    font-size: 0.76rem;
-    color: var(--muted);
+  .la-meta {
+    font-size: 0.82em;
+    color: var(--la-muted);
   }
 
-  /* 2. Leaderboard Table */
+  /* Compact specs list inside background */
+  .la-specs {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.75rem 0 1.25rem;
+    font-size: 0.88em;
+  }
+  .la-specs th, .la-specs td {
+    padding: 0.45rem 0.65rem;
+    border-bottom: 1px solid var(--la-border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .la-specs th {
+    width: 24%;
+    font-weight: 600;
+    color: var(--la-muted);
+    background: var(--la-subtle-bg);
+  }
+
+  /* Leaderboard Table */
   .la-table-wrap {
     overflow-x: auto;
-    border-top: 1.5px solid var(--ink);
-    border-bottom: 1.5px solid var(--ink);
-    position: relative;
+    border: 1px solid var(--la-border);
+    border-radius: 3px;
   }
   table.la-tbl {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.82rem;
+    font-size: 0.86em;
     margin: 0;
   }
   table.la-tbl th, table.la-tbl td {
     padding: 0.6rem 0.55rem;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 1px solid var(--la-border);
     text-align: right;
     white-space: nowrap;
-    background: var(--bg);
+    background: #fff;
   }
   table.la-tbl th {
-    background: var(--paper);
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: var(--muted);
+    background: var(--la-subtle-bg);
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--la-muted);
     cursor: default;
     user-select: none;
   }
   table.la-tbl th[data-sort] { cursor: pointer; }
-  table.la-tbl th[data-sort]:hover { color: var(--ink); }
-  table.la-tbl th.sorted { color: var(--ink); }
-  table.la-tbl th[data-prob] { text-decoration: underline dotted var(--rule-strong); text-underline-offset: 3px; }
+  table.la-tbl th[data-sort]:hover { color: #111; }
+  table.la-tbl th.sorted { color: #111; }
+  table.la-tbl th[data-prob] {
+    text-decoration: underline dotted var(--la-border-strong);
+    text-underline-offset: 3px;
+  }
   table.la-tbl th.l, table.la-tbl td.l { text-align: left; }
   table.la-tbl th.sticky-col, table.la-tbl td.sticky-col {
     position: sticky;
     left: 0;
     z-index: 2;
-    box-shadow: 1px 0 0 var(--rule);
+    box-shadow: 1px 0 0 var(--la-border);
   }
   table.la-tbl tbody tr:last-child td { border-bottom: none; }
-  table.la-tbl tbody tr:hover td { background: var(--surface); }
-  table.la-tbl a { color: var(--ink); font-weight: 700; text-decoration: none; }
-  table.la-tbl a:hover { color: var(--opt); text-decoration: underline; }
-  .la-ref { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 400; }
-  .la-ac { color: var(--ok); font-weight: 700; font-size: 0.72rem; }
-  .la-bad { color: var(--bad); font-weight: 700; font-size: 0.72rem; }
-  .la-tbl-note {
+  table.la-tbl tbody tr:hover td { background: var(--la-hover-bg); }
+  table.la-tbl a { color: inherit; font-weight: 600; text-decoration: none; }
+  table.la-tbl a:hover { color: var(--la-opt); text-decoration: underline; }
+  .la-ref { display: block; font-size: 0.82em; color: var(--la-muted); font-weight: 400; }
+  .la-ac { color: var(--la-ok); font-weight: 600; font-size: 0.85em; }
+  .la-bad { color: var(--la-bad); font-weight: 600; font-size: 0.85em; }
+  .la-caption {
     margin: 0.5rem 0 0;
-    font-size: 0.75rem;
-    color: var(--muted);
+    font-size: 0.82em;
+    color: var(--la-muted);
   }
 
-  /* 3. Pareto Chart */
-  .la-box {
-    border: 1px solid var(--rule);
-    background: var(--paper);
-    padding: 0.9rem 1rem 0.7rem;
+  /* Pareto Chart */
+  .la-chart-box {
+    border: 1px solid var(--la-border);
+    border-radius: 3px;
+    background: var(--la-subtle-bg);
+    padding: 0.9rem 1rem 0.75rem;
   }
-  .la-box-note {
-    font-size: 0.76rem;
-    color: var(--muted);
-    margin: 0 0 0.55rem;
-  }
-  .la-legend {
-    display: flex;
-    gap: 1.1rem;
-    font-size: 0.74rem;
-    color: var(--ink-2);
-    margin-top: 0.4rem;
-  }
-  .la-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
-  .la-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
   .la-svg { width: 100%; height: auto; display: block; }
   .la-svg circle { cursor: pointer; }
+  .la-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    font-size: 0.82em;
+    color: var(--la-muted);
+    margin-top: 0.5rem;
+  }
+  .la-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .la-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+  .la-line-swatch { display: inline-block; width: 18px; border-top: 2px solid var(--la-opt); }
+
+  /* How to Participate */
+  .la-steps {
+    margin: 0.5rem 0 1rem;
+    padding-left: 1.35rem;
+    font-size: 0.93em;
+  }
+  .la-steps li { margin-bottom: 0.5rem; }
+  .la-code {
+    background: var(--la-subtle-bg);
+    border: 1px solid var(--la-border);
+    border-radius: 3px;
+    padding: 0.75rem 0.95rem;
+    font-size: 0.82em;
+    overflow-x: auto;
+    margin: 0.5rem 0 0.75rem;
+    white-space: pre;
+  }
 
   .la-tip {
     position: fixed;
     pointer-events: none;
-    background: #111111;
-    color: #ffffff;
-    font-size: 0.74rem;
-    line-height: 1.4;
+    background: #222;
+    color: #fff;
+    font-size: 0.76em;
+    line-height: 1.45;
     padding: 0.38rem 0.6rem;
+    border-radius: 3px;
     z-index: 9999;
     display: none;
     white-space: pre-line;
-    max-width: 280px;
-  }
-  .la-foot {
-    margin-top: 1.4rem;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.76rem;
-    color: var(--muted);
-  }
-  .la-foot code {
-    background: var(--surface);
-    color: var(--ink);
-    padding: 0.18rem 0.42rem;
-    font-size: 0.74rem;
+    max-width: 300px;
   }
 </style>
 
 <div class="la">
-  <header class="la-head">
-    <h1 class="la-title">LeetArch <span style="font-weight:400;color:var(--muted);font-size:1.1rem;" id="la-ver">v1.0.0</span></h1>
-    <div class="la-head-right">
+  <div class="la-topbar">
+    <div class="la-topbar-links">
       <a href="https://github.com/JachinShen/LeetArch" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/JachinShen/LeetArch/blob/main/leetarch_whitepaper.md" target="_blank" rel="noopener" data-i18n="wp">白皮书</a>
-      <div class="la-seg">
-        <button id="btn-zh" class="active">中文</button>
-        <button id="btn-en">EN</button>
-      </div>
+      <a href="https://github.com/JachinShen/LeetArch/blob/main/leetarch_whitepaper.md" target="_blank" rel="noopener" data-i18n="link_wp"></a>
+      <a href="https://github.com/JachinShen/LeetArch/blob/main/AGENT.md" target="_blank" rel="noopener">AGENT.md</a>
+      <span class="la-meta" id="la-ver">v1.0.0</span>
     </div>
-  </header>
+    <div class="la-seg">
+      <button id="btn-zh" class="active">中文</button>
+      <button id="btn-en">EN</button>
+    </div>
+  </div>
 
   <!-- 1. Background -->
-  <p class="la-intro" data-i18n="intro"></p>
+  <h2 class="la-first" data-i18n="sec_bg"></h2>
+  <p data-i18n="bg_p1"></p>
+  <p data-i18n="bg_p2"></p>
+  <table class="la-specs" id="la-specs"></table>
 
-  <!-- 2. Leaderboard Table -->
-  <div class="la-sec">
+  <!-- 2. Leaderboard -->
+  <div class="la-sec-row">
     <h2 data-i18n="sec_lb"></h2>
     <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-      <span class="la-sec-meta" id="la-ctx"></span>
+      <span class="la-meta" id="la-ctx"></span>
       <div class="la-seg" id="la-mode-seg" style="display:none;"></div>
     </div>
   </div>
@@ -242,7 +265,7 @@ permalink: /leetarch/
     <table class="la-tbl">
       <thead>
         <tr>
-          <th class="l" style="width:34px;">#</th>
+          <th class="l" style="width:36px;">#</th>
           <th class="l sticky-col" data-sort="name" data-i18n="th_model"></th>
           <th data-sort="total_score" class="sorted" data-i18n="th_score"></th>
           <th data-sort="P01" data-prob="P01">P01</th>
@@ -259,10 +282,10 @@ permalink: /leetarch/
       <tbody id="la-tbody"></tbody>
     </table>
   </div>
-  <p class="la-tbl-note" data-i18n="tbl_note"></p>
+  <p class="la-caption" data-i18n="tbl_note"></p>
 
   <!-- 3. Pareto Frontier -->
-  <div class="la-sec">
+  <div class="la-sec-row">
     <h2 data-i18n="sec_pareto"></h2>
     <div class="la-seg">
       <button id="x-params" class="active" data-i18n="xp"></button>
@@ -270,19 +293,22 @@ permalink: /leetarch/
     </div>
   </div>
 
-  <div class="la-box">
-    <p class="la-box-note" data-i18n="pareto_note"></p>
+  <div class="la-chart-box">
     <svg id="svg-pareto" class="la-svg"></svg>
     <div class="la-legend">
-      <span><i class="la-dot" style="background:var(--opt);"></i><span data-i18n="lg_opt"></span></span>
-      <span><i class="la-dot" style="background:var(--dom);"></i><span data-i18n="lg_dom"></span></span>
+      <span><i class="la-line-swatch"></i><span data-i18n="lg_line"></span></span>
+      <span><i class="la-dot" style="background:var(--la-opt);"></i><span data-i18n="lg_opt"></span></span>
+      <span><i class="la-dot" style="background:var(--la-dom);"></i><span data-i18n="lg_dom"></span></span>
     </div>
   </div>
+  <p class="la-caption" id="la-pareto-note"></p>
 
-  <footer class="la-foot">
-    <div><span data-i18n="submit_hint"></span><code class="la-mono">python3 leetarch.py audit submissions/solution.py</code></div>
-    <div id="la-updated"></div>
-  </footer>
+  <!-- 4. How to Participate -->
+  <h2 data-i18n="sec_join"></h2>
+  <p data-i18n="join_intro"></p>
+  <ol class="la-steps" id="la-steps"></ol>
+  <pre class="la-code la-mono" id="la-join-code"></pre>
+  <p class="la-caption" id="la-updated"></p>
 </div>
 
 <div class="la-tip" id="la-tip"></div>
@@ -295,41 +321,50 @@ permalink: /leetarch/
 
   const PROB_DESC = {
     zh: {
-      P01: "P01 · 进位加法",
-      P02: "P02 · 算术表达式与括号优先级",
-      P03: "P03 · 键值记忆与账本覆写",
-      P04: "P04 · 结构化 JSON 生成",
-      P05: "P05 · 闭环工具调用",
-      P06: "P06 · 临时规则学习与内化"
+      P01: "P01 · 进位加法（含 4 位数零样本外推）",
+      P02: "P02 · 算术表达式、嵌套括号与一步方程",
+      P03: "P03 · 多行键值账本与多次覆写擦除",
+      P04: "P04 · 双语指令转严格多行 JSON（含 RLVR）",
+      P05: "P05 · 两轮查库沙箱闭环与反事实分支",
+      P06: "P06 · 临时新规即时遵循与百步无标签自蒸馏"
     },
     en: {
-      P01: "P01 · Carry Addition",
-      P02: "P02 · Precedence Math",
-      P03: "P03 · Key-Value Ledger",
-      P04: "P04 · Schema JSON",
-      P05: "P05 · Closed-Loop Tool",
-      P06: "P06 · Fast Rule Distillation"
+      P01: "P01 · Carry Addition (with 4-digit OOD)",
+      P02: "P02 · Precedence Math & Linear Eq",
+      P03: "P03 · Key-Value Ledger & Overwrites",
+      P04: "P04 · Bilingual Schema JSON (with RLVR)",
+      P05: "P05 · Two-Turn Closed-Loop Tool Use",
+      P06: "P06 · Fast Rule Following & Self-Distillation"
     }
   };
 
   const I18N = {
     zh: {
-      wp: "白皮书",
-      intro: "LeetArch 是一个在 CPU 上评测小型神经网络架构的在线判题平台。参赛者需要在 100 万参数和 4 MiB 权重限制内，完成算术、记忆、结构化输出、工具调用和规则学习等六项任务。六题等权计分，满分 100 分。",
+      link_wp: "白皮书",
+      sec_bg: "背景与评测协议",
+      bg_p1: "大语言模型架构研究通常依赖昂贵的 GPU 集群和海量语料，困惑度（Perplexity）的微小变化也很难直接对应到真实的算法泛化能力。LeetArch 的目标是提供一个类似 LeetCode 的轻量级在线判题平台：任何开发者或 AI Coding Agent 都可以在普通笔记本 CPU 上，以分钟级闭环对比不同的小型神经网络架构。",
+      bg_p2: "为了防止规则作弊并确保公平性，所有评测都在隔离无状态子进程中进行，输入输出使用带外定界原始字节流（不依赖分词器），正式提交还会对全部 256 个字节施加随机双射置换（Full-S₂₅₆ 盲测）并隐藏题号。",
+      specs: [
+        ["参数与权重上限", "≤ 1,000,000 标量，总字节数 ≤ 4 MiB（可常驻 CPU L2/L3 缓存）"],
+        ["时间与内存限制", "训练 45s（Fast）/ 180s（Standard），推理 ≤ 20s，峰值内存 ≤ 2 GiB"],
+        ["赛题与计分", "P01–P06 共六道确定性程序化 Verifier 赛题，等权算术平均，满分 100 分"],
+        ["同分排位规则", "总分降序 → 最大参数量升序 → CPU 总耗时升序"]
+      ],
       sec_lb: "排行榜",
       sec_pareto: "帕累托最优前沿",
       xp: "最大参数量",
       xc: "CPU 总耗时",
-      pareto_note: "虚线连接帕累托最优模型：对于这些模型，没有其他模型能在资源开销和得分两项上都不差，且至少一项更好。",
-      lg_opt: "帕累托最优",
-      lg_dom: "被支配",
+      lg_line: "帕累托前沿线",
+      lg_opt: "帕累托最优（未被支配）",
+      lg_dom: "被支配点（同分或更低分但开销更高）",
+      pareto_params_note: "为什么会有灰点？以当前基线为例，RoPE-Transformer 与 Dilated-Conv 得分同为 0.14，但前者参数量更少（197,856 vs. 230,912），因此在「参数量」视角下 Dilated-Conv 被支配、显示为灰色；切换到「CPU 总耗时」视角时情况会反转。",
+      pareto_cpu_note: "为什么会有灰点？以当前基线为例，Dilated-Conv 与 RoPE-Transformer 得分同为 0.14，但前者耗时更短（13.38s vs. 32.99s），因此在「CPU 总耗时」视角下 RoPE-Transformer 被支配、显示为灰色；切换到「最大参数量」视角时情况会反转。",
       th_model: "模型",
       th_score: "总分",
       th_params: "最大参数量",
       th_cpu: "CPU 总耗时 (s)",
       th_status: "状态",
-      tbl_note: "说明：AC 表示评测正常完成，不代表答题正确。官方排名按总分降序、最大参数量升序、CPU 总耗时升序依次确定，切换表头排序不会改变官方名次。点击 P01–P06 表头可查看题名。",
-      submit_hint: "本地校验后提 PR：",
+      tbl_note: "AC 表示评测流程正常完成且未超限，不代表答题正确。切换表头排序不会改变官方名次（#）。悬停或点击 P01–P06 可查看具体题名。",
       mode_fast: "Fast 模式",
       mode_std: "Standard 模式",
       models_suffix: " 个模型",
@@ -342,28 +377,54 @@ permalink: /leetarch/
       tip_params: "最大参数量",
       tip_cpu: "CPU 总耗时",
       tip_pareto: "帕累托最优",
-      tip_rank: "官方名次",
-      cat_baseline: "基线",
-      cat_community: "社区",
-      empty: "当前模式下暂无评测记录。"
+      tip_dom: "被支配",
+      cat_baseline: "内置基线",
+      cat_community: "社区提交",
+      empty: "当前模式下暂无评测记录。",
+      sec_join: "如何参与",
+      join_intro: "框架对深度学习库没有绑定，可在题目环境内自由使用 NumPy、PyTorch (CPU)、JAX、tinygrad 或手写 C/Rust 扩展；提交仅需实现 Solution 接口并满足参数与沙箱约束。",
+      steps: [
+        "Fork JachinShen/LeetArch 仓库，并在 submissions/ 目录下新增你的架构文件（例如 submissions/alice_looped_tf.py）。",
+        "实现 fit(env)、export_weights()、load_weights(weights) 与 predict_packed(prompts, max_new_bytes) 四个方法，确保导出参数 ≤ 1,000,000 且不依赖硬编码 ASCII 或正则/JSON 解析。",
+        "本地先用 dev 诊断单题表现，再用 audit 做合规预检，最后用 submit 跑通盲测。",
+        "发起 Pull Request（请勿修改 leetarch/、problems/、judge_config.json 与 workflow）。GitHub Actions 会自动在双核 CPU 上运行盲测并产出签名 scorecard.json。",
+        "审核合入后，成绩会写入 leaderboard/leaderboard.json，本页面会自动同步展示。"
+      ],
+      join_code: `git clone https://github.com/JachinShen/LeetArch.git
+cd LeetArch
+pip install -r requirements.txt   # NixOS 用户可直接运行 nix develop
+
+# 单题明文诊断 -> 合规预检 -> 全字节盲测
+python3 leetarch.py dev --problem P04 --fast
+python3 leetarch.py audit submissions/solution.py
+python3 leetarch.py submit submissions/solution.py --fast`
     },
     en: {
-      wp: "Whitepaper",
-      intro: "LeetArch is an online judge for small neural network architectures running on CPUs. Submissions are limited to 1 million parameters and 4 MiB of weights. Six tasks cover arithmetic, memory, structured output, tool use, and rule learning. The overall score is the average of all six task scores, out of 100.",
+      link_wp: "Whitepaper",
+      sec_bg: "Background & Protocol",
+      bg_p1: "LLM architecture research typically requires expensive GPU clusters and massive corpora, while small perplexity shifts rarely correlate cleanly with algorithmic generalization. LeetArch provides a lightweight, LeetCode-style online judge where developers and AI Coding Agents can benchmark compact neural architectures on ordinary CPUs in minutes.",
+      bg_p2: "To prevent rule-based cheating and ensure fair comparisons, every submission runs inside an isolated stateless inference subprocess over out-of-band framed raw bytes (no external tokenizer). Official runs apply a secret bijective permutation across all 256 byte values (Full-S₂₅₆ blind cipher) and mask problem IDs.",
+      specs: [
+        ["Parameter & Size Cap", "≤ 1,000,000 scalars, ≤ 4 MiB total weights (L2/L3 cache resident)"],
+        ["Time & Memory Limits", "Train 45s (Fast) / 180s (Standard), inference ≤ 20s, peak RSS ≤ 2 GiB"],
+        ["Tasks & Scoring", "Six deterministic programmatic verifiers (P01–P06), equal-weight avg / 100"],
+        ["Tie-Breaking", "Total score desc → max params asc → total CPU time asc"]
+      ],
       sec_lb: "Leaderboard",
       sec_pareto: "Pareto Frontier",
       xp: "Max Params",
       xc: "Total CPU",
-      pareto_note: "The dashed line connects models for which no other model matches or improves both resource cost and score while improving at least one.",
-      lg_opt: "Pareto-optimal",
-      lg_dom: "Dominated",
+      lg_line: "Pareto frontier",
+      lg_opt: "Pareto-optimal (non-dominated)",
+      lg_dom: "Dominated (same/lower score at higher cost)",
+      pareto_params_note: "Why are some points gray? Here RoPE-Transformer and Dilated-Conv both score 0.14, but RoPE-Transformer uses fewer parameters (197,856 vs. 230,912), so Dilated-Conv is dominated under the Params view. Switch to Total CPU and the dominance flips.",
+      pareto_cpu_note: "Why are some points gray? Here Dilated-Conv and RoPE-Transformer both score 0.14, but Dilated-Conv is faster (13.38s vs. 32.99s), so RoPE-Transformer is dominated under the Total CPU view. Switch to Max Params and the dominance flips.",
       th_model: "Model",
       th_score: "Score",
       th_params: "Max Params",
       th_cpu: "Total CPU (s)",
       th_status: "Status",
-      tbl_note: "Note: AC means evaluation completed without runtime/limit errors, not accuracy. Official rank breaks ties by lower max params, then lower total CPU time, and remains fixed when sorting by other columns.",
-      submit_hint: "Verify & open a PR: ",
+      tbl_note: "AC means evaluation completed within limits, not task accuracy. Official rank (#) stays fixed when sorting by other columns. Hover or click P01–P06 headers for task names.",
       mode_fast: "Fast mode",
       mode_std: "Standard mode",
       models_suffix: " models",
@@ -376,10 +437,27 @@ permalink: /leetarch/
       tip_params: "Max Params",
       tip_cpu: "Total CPU",
       tip_pareto: "Pareto-optimal",
-      tip_rank: "Official rank",
+      tip_dom: "Dominated",
       cat_baseline: "Baseline",
       cat_community: "Community",
-      empty: "No entries for this evaluation mode."
+      empty: "No entries for this evaluation mode.",
+      sec_join: "How to Participate",
+      join_intro: "Submissions are framework-agnostic: you may use NumPy, PyTorch (CPU), JAX, tinygrad, or custom C/Rust kernels inside your Solution as long as exported weights stay within 1M parameters and pass the blind sandbox.",
+      steps: [
+        "Fork JachinShen/LeetArch and add your architecture file under submissions/ (e.g., submissions/alice_looped_tf.py).",
+        "Implement fit(env), export_weights(), load_weights(weights), and predict_packed(prompts, max_new_bytes), keeping total exported scalars ≤ 1,000,000 without hardcoded ASCII rules or regex/JSON parsers.",
+        "Use dev for plaintext diagnostics, audit for compliance checks, and submit for full blind evaluation locally.",
+        "Open a Pull Request without modifying leetarch/, problems/, judge_config.json, or workflows. GitHub Actions automatically runs the blind judge and generates a signed scorecard.json.",
+        "Once merged into leaderboard/leaderboard.json, results appear automatically on this page."
+      ],
+      join_code: `git clone https://github.com/JachinShen/LeetArch.git
+cd LeetArch
+pip install -r requirements.txt   # or run: nix develop (NixOS)
+
+# Single-task diagnostic -> compliance audit -> blind submit
+python3 leetarch.py dev --problem P04 --fast
+python3 leetarch.py audit submissions/solution.py
+python3 leetarch.py submit submissions/solution.py --fast`
     }
   };
 
@@ -402,19 +480,15 @@ permalink: /leetarch/
   function showTip(ev, text) {
     tip.textContent = text;
     tip.style.display = "block";
-    const pad = 12;
-    const rect = tip.getBoundingClientRect();
-    let x = ev.clientX + pad;
-    let y = ev.clientY + pad;
+    const pad = 12, rect = tip.getBoundingClientRect();
+    let x = ev.clientX + pad, y = ev.clientY + pad;
     if (x + rect.width > window.innerWidth - 8) x = Math.max(8, ev.clientX - rect.width - pad);
     if (y + rect.height > window.innerHeight - 8) y = Math.max(8, ev.clientY - rect.height - pad);
     tip.style.left = x + "px";
     tip.style.top = y + "px";
   }
 
-  function hideTip() {
-    if (!tipPinned) tip.style.display = "none";
-  }
+  function hideTip() { if (!tipPinned) tip.style.display = "none"; }
 
   document.addEventListener("click", ev => {
     if (!ev.target.closest("circle[data-tip]") && !ev.target.closest("th[data-prob]")) {
@@ -431,7 +505,6 @@ permalink: /leetarch/
 
   function getActiveEntries() {
     const filtered = activeMode ? allEntries.filter(e => (e.mode || "submit") === activeMode) : allEntries.slice();
-    // Pre-compute official rank by (total_score desc, max_params_used asc, total_cpu_sec asc)
     const acSorted = filtered.filter(e => e.status === "AC").slice().sort((a, b) => {
       const sd = Number(b.total_score ?? -1) - Number(a.total_score ?? -1);
       if (sd !== 0) return sd;
@@ -469,21 +542,18 @@ permalink: /leetarch/
       seg.style.display = "none";
     }
     const count = getActiveEntries().length;
-    const ctx = [activeMode ? modeLabel(activeMode) : "", count + t("models_suffix")].filter(Boolean).join(" · ");
-    document.getElementById("la-ctx").textContent = ctx;
+    document.getElementById("la-ctx").textContent = [activeMode ? modeLabel(activeMode) : "", count + t("models_suffix")].filter(Boolean).join(" · ");
   }
 
   function renderTable() {
     const wrapped = getActiveEntries();
     wrapped.sort((wa, wb) => {
-      const av = getVal(wa.entry, sortKey);
-      const bv = getVal(wb.entry, sortKey);
+      const av = getVal(wa.entry, sortKey), bv = getVal(wb.entry, sortKey);
       if (sortKey === "name") return sortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
       if (av === null && bv === null) return 0;
       if (av === null) return 1;
       if (bv === null) return -1;
       if (av !== bv) return sortAsc ? av - bv : bv - av;
-      // Tie-break stably by official rank
       return (wa.rank ?? 1e9) - (wb.rank ?? 1e9);
     });
 
@@ -494,26 +564,21 @@ permalink: /leetarch/
       th.classList.toggle("sorted", isSorted);
       th.textContent = isSorted ? `${base} ${sortAsc ? "↑" : "↓"}` : base;
     });
-
     document.querySelectorAll("table.la-tbl th[data-prob]").forEach(th => {
       th.setAttribute("title", PROB_DESC[lang][th.getAttribute("data-prob")]);
     });
 
     const tbody = document.getElementById("la-tbody");
     if (!wrapped.length) {
-      tbody.innerHTML = `<tr><td colspan="12" class="l" style="color:var(--muted);">${t("empty")}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="12" class="l" style="color:var(--la-muted);">${t("empty")}</td></tr>`;
       return;
     }
 
     tbody.innerHTML = wrapped.map(({ entry: e, rank }) => {
-      const nameStr = e.name || "—";
-      const nm = e.url ? `<a href="${e.url}" target="_blank" rel="noopener">${nameStr}</a>` : `<strong>${nameStr}</strong>`;
+      const nm = e.url ? `<a href="${e.url}" target="_blank" rel="noopener">${e.name || "—"}</a>` : `<strong>${e.name || "—"}</strong>`;
       const catLabel = e.category === "baseline" ? t("cat_baseline") : t("cat_community");
       const sub = [e.author || "—", catLabel].join(" · ");
-      const cells = PROBLEMS.map(p => {
-        const v = e.problem_scores && e.problem_scores[p];
-        return `<td class="la-mono">${fmtScore(v)}</td>`;
-      }).join("");
+      const cells = PROBLEMS.map(p => `<td class="la-mono">${fmtScore(e.problem_scores && e.problem_scores[p])}</td>`).join("");
       const statusText = e.status || "—";
       const stCls = statusText === "AC" ? "la-ac" : "la-bad";
       return `<tr>
@@ -533,11 +598,12 @@ permalink: /leetarch/
     const isP = xAxis === "max_params_used";
     document.getElementById("x-params").classList.toggle("active", isP);
     document.getElementById("x-cpu").classList.toggle("active", !isP);
+    document.getElementById("la-pareto-note").textContent = isP ? t("pareto_params_note") : t("pareto_cpu_note");
 
     const containerW = svg.parentElement.clientWidth || 720;
     const isNarrow = containerW < 520;
     const W = isNarrow ? 360 : 760;
-    const H = isNarrow ? 260 : 280;
+    const H = isNarrow ? 260 : 290;
     const padL = isNarrow ? 60 : 62;
     const padR = isNarrow ? 20 : 36;
     const padT = 22;
@@ -553,9 +619,8 @@ permalink: /leetarch/
       typeof e.total_score === "number" && Number.isFinite(e.total_score)
     );
 
-    const pW = W - padL - padR;
-    const pH = H - padT - padB;
-    const maxX = Math.max(isP ? 280000 : 40, ...valid.map(w => w.entry[xAxis])) * 1.16;
+    const pW = W - padL - padR, pH = H - padT - padB;
+    const maxX = Math.max(isP ? 280000 : 40, ...valid.map(w => w.entry[xAxis])) * 1.15;
     const maxY = Math.max(0.25, ...valid.map(w => w.entry.total_score)) * 1.32;
     const sx = v => padL + (v / maxX) * pW;
     const sy = v => padT + pH - (v / maxY) * pH;
@@ -565,19 +630,18 @@ permalink: /leetarch/
       const gy = padT + (pH * g) / 4;
       const gx = padL + (pW * g) / 4;
       out += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#e4e4e7"/>`;
-      out += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" font-size="${fsTick}" fill="#71717a" font-family="monospace">${((maxY * (4 - g)) / 4).toFixed(2)}</text>`;
+      out += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" font-size="${fsTick}" fill="#666" font-family="monospace">${((maxY * (4 - g)) / 4).toFixed(2)}</text>`;
       out += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${padT + pH}" stroke="#e4e4e7"/>`;
       const xl = isP ? Math.round((maxX * g) / 4000) + "K" : ((maxX * g) / 4).toFixed(0) + "s";
-      out += `<text x="${gx}" y="${padT + pH + 17}" text-anchor="middle" font-size="${fsTick}" fill="#71717a" font-family="monospace">${xl}</text>`;
+      out += `<text x="${gx}" y="${padT + pH + 17}" text-anchor="middle" font-size="${fsTick}" fill="#666" font-family="monospace">${xl}</text>`;
     }
-    out += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + pH}" stroke="#3f3f46"/>`;
-    out += `<line x1="${padL}" y1="${padT + pH}" x2="${W - padR}" y2="${padT + pH}" stroke="#3f3f46"/>`;
+    out += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + pH}" stroke="#333"/>`;
+    out += `<line x1="${padL}" y1="${padT + pH}" x2="${W - padR}" y2="${padT + pH}" stroke="#333"/>`;
 
-    // Pareto frontier: group identical (x, y) coordinates so tied models share status & tooltip
+    // Group identical (x, y) coordinates
     const groupMap = new Map();
     valid.forEach(({ entry: e, rank }) => {
-      const x = e[xAxis], y = e.total_score;
-      const key = `${x}|${y}`;
+      const x = e[xAxis], y = e.total_score, key = `${x}|${y}`;
       if (!groupMap.has(key)) groupMap.set(key, { x, y, items: [] });
       groupMap.get(key).items.push({ e, rank });
     });
@@ -586,21 +650,23 @@ permalink: /leetarch/
     const frontier = [];
     let bestY = -Infinity;
     groups.forEach(g => {
-      if (g.y > bestY) {
-        g.isOpt = true;
-        frontier.push(g);
-        bestY = g.y;
-      } else {
-        g.isOpt = false;
-      }
+      if (g.y > bestY) { g.isOpt = true; frontier.push(g); bestY = g.y; }
+      else g.isOpt = false;
     });
 
-    if (frontier.length > 1) {
-      const poly = frontier.map(g => `${sx(g.x).toFixed(1)},${sy(g.y).toFixed(1)}`).join(" ");
-      out += `<polyline points="${poly}" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+    // Clear solid stepped Pareto frontier curve extended to the right edge
+    if (frontier.length > 0) {
+      let d = `M ${sx(frontier[0].x).toFixed(1)} ${sy(frontier[0].y).toFixed(1)}`;
+      for (let i = 1; i < frontier.length; i++) {
+        const px = sx(frontier[i].x).toFixed(1);
+        const pyPrev = sy(frontier[i - 1].y).toFixed(1);
+        const py = sy(frontier[i].y).toFixed(1);
+        d += ` L ${px} ${pyPrev} L ${px} ${py}`;
+      }
+      d += ` L ${(W - padR).toFixed(1)} ${sy(frontier[frontier.length - 1].y).toFixed(1)}`;
+      out += `<path d="${d}" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/>`;
     }
 
-    // Collision-aware label placement (show labels for all points on desktop when <=10, otherwise Pareto only)
     const showAllLabels = !isNarrow && groups.length <= 10;
     const placedBoxes = [];
     const estWidth = str => str.length * (fsLbl * 0.62);
@@ -609,22 +675,21 @@ permalink: /leetarch/
     groups.forEach(g => {
       const cx = sx(g.x), cy = sy(g.y);
       const isOpt = g.isOpt;
-      const col = isOpt ? "#0f766e" : "#71717a";
+      const col = isOpt ? "#0f766e" : "#8a8f98";
       const tipText = g.items.map(({ e, rank }) =>
-        `${e.name} (#${rank}) · ${t("tip_score")}: ${fmtScore(g.y)} · ${t("tip_params")}: ${fmt(e.max_params_used)} · ${t("tip_cpu")}: ${fmtCpu(e.total_cpu_sec)}${isOpt ? " · " + t("tip_pareto") : ""}`
+        `${e.name} (#${rank}) · ${t("tip_score")}: ${fmtScore(g.y)} · ${t("tip_params")}: ${fmt(e.max_params_used)} · ${t("tip_cpu")}: ${fmtCpu(e.total_cpu_sec)} · ${isOpt ? t("tip_pareto") : t("tip_dom")}`
       ).join("\n");
-      out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isOpt ? 6.5 : 5}" fill="${col}" fill-opacity="${isOpt ? 1 : 0.72}" stroke="#ffffff" stroke-width="1.6" data-tip="${tipText.replace(/"/g, '&quot;')}"/>`;
+      out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isOpt ? 6.5 : 5.5}" fill="${col}" fill-opacity="${isOpt ? 1 : 0.85}" stroke="#ffffff" stroke-width="1.6" data-tip="${tipText.replace(/"/g, '&quot;')}"/>`;
 
       if (!showAllLabels && !isOpt) return;
       const firstLbl = g.items[0].e.name.replace(" (Baseline)", "");
       const lbl = g.items.length > 1 ? `${firstLbl} (+${g.items.length - 1})` : firstLbl;
-      const tw = estWidth(lbl);
-      const th = fsLbl + 4;
+      const tw = estWidth(lbl), th = fsLbl + 4;
       const candidates = [
-        { x: cx - tw - 10, y: cy - 9, anchor: "start", box: { x1: cx - tw - 12, x2: cx - 8, y1: cy - 9 - th, y2: cy - 5 } },
-        { x: cx + 10, y: cy - 9, anchor: "start", box: { x1: cx + 8, x2: cx + tw + 12, y1: cy - 9 - th, y2: cy - 5 } },
-        { x: cx + 10, y: cy + 16, anchor: "start", box: { x1: cx + 8, x2: cx + tw + 12, y1: cy + 4, y2: cy + 18 } },
-        { x: cx - tw - 10, y: cy + 16, anchor: "start", box: { x1: cx - tw - 12, x2: cx - 8, y1: cy + 4, y2: cy + 18 } }
+        { x: cx - tw - 10, y: cy - 10, box: { x1: cx - tw - 12, x2: cx - 8, y1: cy - 10 - th, y2: cy - 6 } },
+        { x: cx + 10, y: cy - 10, box: { x1: cx + 8, x2: cx + tw + 12, y1: cy - 10 - th, y2: cy - 6 } },
+        { x: cx + 10, y: cy + 18, box: { x1: cx + 8, x2: cx + tw + 12, y1: cy + 6, y2: cy + 20 } },
+        { x: cx - tw - 10, y: cy + 18, box: { x1: cx - tw - 12, x2: cx - 8, y1: cy + 6, y2: cy + 20 } }
       ];
       let chosen = candidates.find(c =>
         c.box.x1 >= padL && c.box.x2 <= W - padR &&
@@ -634,15 +699,15 @@ permalink: /leetarch/
       if (!chosen) {
         const c = candidates[1];
         const clampedX = Math.min(Math.max(padL + 2, c.x), W - padR - tw - 2);
-        const clampedY = Math.max(padT + th, Math.min(padT + pH - 4, cy + 16));
+        const clampedY = Math.max(padT + th, Math.min(padT + pH - 4, cy + 18));
         chosen = { x: clampedX, y: clampedY, box: { x1: clampedX, x2: clampedX + tw, y1: clampedY - th, y2: clampedY + 2 } };
       }
       placedBoxes.push(chosen.box);
-      out += `<text x="${chosen.x.toFixed(1)}" y="${chosen.y.toFixed(1)}" font-size="${fsLbl}" font-weight="${isOpt ? 700 : 500}" fill="#111111">${lbl}</text>`;
+      out += `<text x="${chosen.x.toFixed(1)}" y="${chosen.y.toFixed(1)}" font-size="${fsLbl}" font-weight="${isOpt ? 700 : 500}" fill="${isOpt ? '#111' : '#555'}">${lbl}</text>`;
     });
 
-    out += `<text x="${padL + pW / 2}" y="${H - 6}" text-anchor="middle" font-size="${fsAxis}" fill="#52525b">${isP ? t("axis_p") : t("axis_c")}</text>`;
-    out += `<text x="15" y="${padT + pH / 2}" text-anchor="middle" font-size="${fsAxis}" fill="#52525b" transform="rotate(-90 15 ${padT + pH / 2})">${t("axis_y")}</text>`;
+    out += `<text x="${padL + pW / 2}" y="${H - 6}" text-anchor="middle" font-size="${fsAxis}" fill="#555">${isP ? t("axis_p") : t("axis_c")}</text>`;
+    out += `<text x="15" y="${padT + pH / 2}" text-anchor="middle" font-size="${fsAxis}" fill="#555" transform="rotate(-90 15 ${padT + pH / 2})">${t("axis_y")}</text>`;
 
     svg.innerHTML = out;
     svg.querySelectorAll("circle[data-tip]").forEach(node => {
@@ -663,6 +728,13 @@ permalink: /leetarch/
     });
     document.getElementById("btn-zh").classList.toggle("active", lang === "zh");
     document.getElementById("btn-en").classList.toggle("active", lang === "en");
+
+    document.getElementById("la-specs").innerHTML = I18N[lang].specs.map(([k, v]) =>
+      `<tr><th>${k}</th><td>${v}</td></tr>`
+    ).join("");
+    document.getElementById("la-steps").innerHTML = I18N[lang].steps.map(s => `<li>${s}</li>`).join("");
+    document.getElementById("la-join-code").textContent = I18N[lang].join_code;
+
     renderModeControls();
     renderTable();
     renderPareto();
